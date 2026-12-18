@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北科青年｜線上閱讀</title>
+<style>
+:root{color-scheme:light;--ink:#173f36;--green:#286b53;--paper:#f5f7f3;--line:#d8e2da}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{max-width:1100px;margin:auto;padding:18px 16px 12px}a{color:var(--green)}.brand{font-weight:750;font-size:14px;margin:0 0 8px}h1{font-size:clamp(20px,4vw,29px);line-height:1.35;margin:0 0 10px;overflow-wrap:anywhere}
+.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}.toolbar{position:sticky;top:0;z-index:2;background:#fff;border-block:1px solid var(--line);padding:9px 10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+button,input{font:inherit;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:8px;height:42px;padding:0 10px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #81b899;outline-offset:2px}input{width:58px;text-align:center;padding:0 3px}#status{text-align:center;padding:10px;font-size:14px;min-height:22px}#viewport{overflow:auto;width:100%;max-width:1400px;margin:auto;padding:0 8px 24px;text-align:center;touch-action:pan-x pan-y pinch-zoom}canvas{display:block;margin:auto;background:#fff;box-shadow:0 2px 12px #163c2d20}canvas[hidden]{display:none}#hint{text-align:center;font-size:13px;margin:0 12px 12px;color:#52665c}#back{font-weight:650}
+.tool-en{display:block;font-size:10px;line-height:1.1;font-weight:400}nav button{line-height:1.2;padding:2px 8px}
+</style>
+</head>
+<body>
+<header>
+<p class="brand">北科青年 TAIPEI TECH YOUTH</p>
+<h1 id="title">線上閱讀</h1>
+<div class="meta"><a id="back" href="./">返回文章列表 / Back to Articles</a><a id="original" hidden target="_blank" rel="noopener">開啟原始 PDF / Open Original ↗</a></div>
+</header>
+<nav class="toolbar" aria-label="閱讀工具">
+<button id="prev" disabled>上一頁<span class="tool-en" lang="en">Prev</span></button>
+<label for="page" id="label">PDF</label><input id="page" type="number" min="1" value="1" inputmode="numeric" disabled aria-label="PDF 頁碼"><span id="total">/ —</span>
+<button id="next" disabled>下一頁<span class="tool-en" lang="en">Next</span></button>
+<button id="minus" disabled aria-label="縮小 / Zoom Out">−</button><button id="fit" disabled>適應寬度<span class="tool-en" lang="en">Fit Width</span></button><button id="plus" disabled aria-label="放大 / Zoom In">＋</button>
+</nav>
+<div id="status" role="status" aria-live="polite">正在載入指定頁面……</div>
+<p id="hint">原刊採跨頁排版，可放大閱讀或左右滑動。</p>
+<div id="viewport"><canvas id="canvas" hidden aria-label="期刊頁面"></canvas></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),issue=Number(q.get('issue')),requested=Number(q.get('page')),title=q.get('title');
+  var status=document.getElementById('status'),original=document.getElementById('original');
+  if(!Number.isInteger(issue)||issue<45||issue>50){status.textContent='無法辨識期別，請返回文章列表。';return;}
+  requested=Number.isInteger(requested)&&requested>0?requested:1;
+  document.getElementById('title').textContent=title||('第 '+issue+' 期');
+  document.getElementById('back').href='./#issue-'+issue;
+  original.href='issue-'+issue+'.pdf#page='+requested;
+  original.hidden=false;
+  window.readerConfig={issue:issue,page:requested};
+  window.readerTimeout=setTimeout(function(){if(!window.readerReady)status.textContent='載入時間較久，可稍候或開啟原始 PDF。'},12000);
+})();
+</script>
+<script type="module">
+const config=window.readerConfig;
+if(config){
+  const $=id=>document.getElementById(id);
+  let doc, number=config.page, zoom=1, renderTask, revision=0, resizeTimer;
+  const canvas=$('canvas'),viewport=$('viewport'),status=$('status');
+  function controls(){
+    $('page').value=number;
+    $('page').max=doc.numPages;
+    $('total').textContent='/ '+doc.numPages;
+    $('prev').disabled=number<=1;
+    $('next').disabled=number>=doc.numPages;
+    $('page').disabled=false;
+    $('minus').disabled=zoom<=1;
+    $('plus').disabled=zoom>=3;
+    $('fit').disabled=zoom===1;
+    $('original').href='issue-'+config.issue+'.pdf#page='+number;
+  }
+  async function draw(){
+    const job=++revision;
+    controls();
+    status.textContent='正在載入第 '+number+' 頁……';
+    if(renderTask){try{renderTask.cancel();await renderTask.promise}catch(e){}}
+    try{
+      const p=await doc.getPage(number);
+      if(job!==revision)return;
+      const base=p.getViewport({scale:1});
+      const width=Math.max(120,viewport.clientWidth-16);
+      const target=width*zoom;
+      const dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+      const scale=Math.min(target*dpr/base.width,3500/Math.max(base.width,base.height));
+      const view=p.getViewport({scale});
+      canvas.width=Math.ceil(view.width);canvas.height=Math.ceil(view.height);
+      canvas.style.width=target+'px';canvas.style.height=(target*base.height/base.width)+'px';
+      canvas.hidden=false;
+      renderTask=p.render({canvasContext:canvas.getContext('2d'),viewport:view});
+      await renderTask.promise;
+      if(job!==revision)return;
+      status.textContent='第 '+config.issue+' 期 · PDF 第 '+number+' / '+doc.numPages+' 頁'+(number===config.page?' · 文章起始頁':'');
+      window.readerReady=true;
+      clearTimeout(window.readerTimeout);
+    }catch(e){if(job!==revision||e.name==='RenderingCancelledException')return;status.textContent='這一頁暫時無法顯示，請重試或開啟原始 PDF。';}
+  }
+  function move(n){if(!doc)return;number=Math.min(doc.numPages,Math.max(1,Math.trunc(n)||number));viewport.scrollLeft=0;draw();}
+  $('prev').onclick=()=>move(number-1);$('next').onclick=()=>move(number+1);
+  $('page').onchange=()=>move(Number($('page').value));
+  $('page').onkeydown=e=>{if(e.key==='Enter'){move(Number(e.target.value));e.target.blur();}};
+  $('minus').onclick=()=>{zoom=Math.max(1,zoom-.5);draw();};
+  $('plus').onclick=()=>{zoom=Math.min(3,zoom+.5);draw();};
+  $('fit').onclick=()=>{zoom=1;viewport.scrollLeft=0;draw();};
+  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(doc)draw()},160)});
+  try{
+    const pdfjs=await import('./pdf-engine.js');
+    pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdf-worker.js',location.href).href;
+    doc=await pdfjs.getDocument({url:'issue-'+config.issue+'.pdf',isEvalSupported:false,useWasm:false}).promise;
+    if(number>doc.numPages){clearTimeout(window.readerTimeout);status.textContent='文章頁碼超出本期範圍，請開啟原始 PDF。';}
+    else await draw();
+  }catch(error){
+    clearTimeout(window.readerTimeout);
+    status.textContent='閱讀器載入失敗。請使用「開啟原始 PDF」或更新瀏覽器後再試。';
+    console.error(error);
+  }
+}
+</script>
+<noscript>此閱讀器需要 JavaScript，請返回網站並開啟原始 PDF。</noscript>
+</body>
+</html>
