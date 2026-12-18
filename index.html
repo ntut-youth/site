@@ -419,6 +419,21 @@ body[data-mode="call"] .brand-btn.secondary:hover {
  .issue-actions>a .ui-en{font-size:10px}
 }
 
+
+/* 國際生專刊：僅在相應期別使用藍金識別，保持網站整體綠色品牌。 */
+.chip.international{color:#304b68;border-color:#a7b9ca;background:#e8eff6}
+.chip.international.on{color:#fff;border-color:#304b68;background:#304b68}
+.info--international{background:#f5f8fc;border-color:#becfdf}
+.info--international h3{color:#304b68}
+.info--international .issue-actions .btn{background:#304b68;color:#fff}
+.info--international .issue-actions .mini{border-color:#a7b9ca;color:#304b68}
+.edition-label{font-size:11px;font-weight:700;letter-spacing:.06em;color:#304b68;display:block;margin-bottom:3px}
+.edition-status{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:8px;font-weight:650;background:#f2e5c3;color:#634d20;font-size:13px;line-height:1.45}
+.info--international .edition-note{font-size:13px;line-height:1.65;margin-top:8px}
+.art--international{border-color:#d1dce9}
+.art--international .art-action .mini{background:#e8eff6;color:#304b68}
+@media(prefers-color-scheme:dark){.info--international{background:#243649;border-color:#4b637a}.info--international h3,.edition-label{color:#dce9f5}.chip.international:not(.on){background:#32465b;color:#dce9f5;border-color:#64798f}.art--international{border-color:#4b637a}.info--international .issue-actions .mini{color:#dce9f5}}
+
 </style>
 </head>
 <body>
@@ -483,8 +498,10 @@ body[data-mode="call"] .brand-btn.secondary:hover {
       <div class="section-sticker"><img class="section-mascot" src="mascot-books.webp" width="788" height="795" alt="" loading="lazy" decoding="async"></div>
     </div>
     <div class="note" style="margin:0 0 2px">期別<span class="label-en" lang="en">Issue</span></div><div class="chips" id="tabs"></div>
+    <div id="article-filters">
     <div class="note" style="margin:0 0 2px">分類<span class="label-en" lang="en">Category</span></div><div class="chips" id="bchips"></div>
     <input id="bq" placeholder="搜尋標題或作者 / Search title or author" aria-label="搜尋標題或作者 / Search title or author">
+    </div>
     <div id="info"></div>
     <div class="list" id="list"></div>
     <div class="row" style="justify-content:center;margin:14px 0"><button class="btn" id="more" hidden>顯示更多<span class="ui-en" lang="en">Show More</span></button></div>
@@ -536,7 +553,25 @@ function bilingual(t,c,zh,en){var e=el(t,c,zh),label=el("span","ui-en",en);label
 function todayStr(){var n=new Date();return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}
 function roc(iso){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||"");return m?(m[1]-1911)+"/"+m[2]+"/"+m[3]:""}
 var ISSUES=DATA.issues,ART=DATA.articles,CATS=DATA.cats,RES=DATA.results,FB=DATA.feedback||[],vshown=6;
-function isRead(i){return !!i.p&&i.p<=todayStr()}
+// 專刊預告不等於出版：標準命名 PDF 確認存在且已到出刊日才開放。
+var internationalReady=Object.create(null),internationalChecks=Object.create(null);
+function isInternational(i){return !!i&&/國際生專刊|international\s*(?:student\s*)?edition/i.test(String(i.t||""))}
+function isRead(i){return !!i&&!!i.p&&i.p<=todayStr()&&(!isInternational(i)||internationalReady[i.n]===true)}
+function isPreview(i){if(!isInternational(i)||isRead(i))return false;var read=RD(),latest=read.length?read[read.length-1].n:0;return (!!i.p&&i.p<=todayStr())||i.n===latest+1}
+function visibleIssues(){return ISSUES.filter(function(i){return isRead(i)||isPreview(i)})}
+function publishedArticle(a){return isRead(find(a.issue))}
+function checkInternationalPdf(){
+  if(!window.fetch)return;
+  ISSUES.filter(function(i){return isInternational(i)&&validIssue(i.n)&&!!i.p&&i.p<=todayStr()}).forEach(function(i){
+    var key=i.n;if(internationalChecks[key]||internationalReady[key])return;internationalChecks[key]=true;
+    fetch(new URL(localPdfName(key),document.baseURI).href,{method:"HEAD",cache:"no-store"}).then(function(res){
+      var type=res.headers.get("content-type")||"";
+      if(res.ok&&/(?:application\/pdf|application\/octet-stream)/i.test(type)){
+        internationalReady[key]=true;draw();
+      }
+    }).catch(function(){/* 尚未部署或連線失敗則維持預告，重新整理可再檢查。 */});
+  });
+}
 function isCall(i){return !isRead(i)&&!!i.e&&todayStr()<=i.e}
 function status(i){var d=todayStr();return isRead(i)?"已出刊":d<i.s?"即將徵稿":d<=i.e?"徵稿中":"編輯中"}
 function find(n){return ISSUES.filter(function(i){return i.n===n})[0]}
@@ -555,6 +590,7 @@ function imgOf(i){
 function issuePdf(i){
   if(!i||!validIssue(i.n))return "";
   var name=localPdfName(i.n),url=String(i.url||"").trim();
+  if(isInternational(i))return isRead(i)?name:"";
   if(okUrl(url)||url===name)return url;
   // 歷史期刊有已確認的本地 PDF；新期別必須填 PDF網址以避免尚未上傳時出現失效連結。
   if(isRead(i)&&knownArchive(i.n))return name;
@@ -573,7 +609,7 @@ function withPdfPage(url,page){
 }
 function okForm(u){return /^https:\/\/(docs\.google\.com|forms\.gle)\//.test(u||"")}
 var mode="read",cur=0,bcat="",bq="",shown=20;
-(function(){var r=RD();cur=r.length?r[r.length-1].n:0;var h=/issue-(\d+)/.exec(location.hash);if(h&&find(+h[1])){cur=+h[1];mode=isRead(find(cur))?"read":"call"}else if(location.hash==="#call")mode="call"})();
+(function(){var r=RD();cur=r.length?r[r.length-1].n:0;var h=/issue-(\d+)/.exec(location.hash);if(h&&find(+h[1])){cur=+h[1];mode=(isRead(find(cur))||isPreview(find(cur)))?"read":"call"}else if(location.hash==="#call")mode="call"})();
 function show(src){var lb=$("lb");lb.firstChild.src=src;lb.style.display="flex"}
 $("lb").onclick=function(){this.style.display="none"};
 function go(m){mode=m;draw();try{history.replaceState(null,"",m==="call"?"#call":"#issue-"+cur)}catch(e){}}
@@ -622,20 +658,31 @@ function drawWall(){var w=$("wall");w.textContent="";var live=ISSUES.filter(isCa
 function tagsOf(a){return a.cats&&a.cats.length?a.cats:["未分類"]}
 function drawFilters(){
   var t=$("tabs");t.textContent="";
-  function ic(label,n){var b=bilingual("button","chip"+(cur===n?" on":""),label,n?"Issue "+n:"All Issues");b.onclick=function(){setIssue(n)};t.appendChild(b)}
-  ic("全部期別",0);RD().forEach(function(i){ic("第 "+i.n+" 期",i.n)});
-  var b=$("bchips");b.textContent="";var counts={},base=ART.filter(function(a){return !cur||a.issue===cur});
+  function ic(label,n,international){var b=bilingual("button","chip"+(cur===n?" on":"")+(international?" international":""),label,n?(international?"Issue "+n+" · International":"Issue "+n):"All Issues");b.onclick=function(){setIssue(n)};t.appendChild(b)}
+  ic("全部期別",0,false);visibleIssues().forEach(function(i){ic("第 "+i.n+" 期"+(isInternational(i)?"・國際生專刊":""),i.n,isInternational(i))});
+  $("article-filters").hidden=Boolean(cur&&isPreview(find(cur)));if($("article-filters").hidden)return;
+  var b=$("bchips");b.textContent="";var counts={},base=ART.filter(function(a){return publishedArticle(a)&&(!cur||a.issue===cur)});
   base.forEach(function(a){tagsOf(a).forEach(function(x){counts[x]=(counts[x]||0)+1})});
   function cc(label,val,n){var x=el("button","chip"+(bcat===val?" on":"")+(n?"":" z"),label+" "+n);x.onclick=function(){bcat=val;shown=20;drawFilters();drawList()};b.appendChild(x)}
   cc("全部分類","",base.length);
   var extra=Object.keys(counts).filter(function(x){return CATS.indexOf(x)<0&&x!=="未分類"});
   CATS.concat(extra,["未分類"]).forEach(function(x){if(counts[x]||x!=="未分類")cc(x,x,counts[x]||0)})}
-function drawInfo(){var i=find(cur),b=$("info");b.textContent="";if(!i||!isRead(i))return;
-  var d=el("div","info"),src=imgOf(i);if(src){var im=new Image();im.loading="lazy";im.decoding="async";im.src=src;im.alt="第 "+cur+" 期封面";im.onclick=function(){show(src)};d.appendChild(im)}
-  var r=el("div","issue-content");r.appendChild(el("h3",null,"第 "+cur+" 期"));r.appendChild(el("p",null,"出刊日期："+pdisp(i)));r.appendChild(el("p",null,"欄目："+i.th.join("、")));
+function drawInfo(){var i=find(cur),b=$("info");b.textContent="";if(!i||(!isRead(i)&&!isPreview(i)))return;
+  var intl=isInternational(i),ready=isRead(i);
+  var d=el("div","info"+(intl?" info--international":"")),src=imgOf(i);if(src){var im=new Image();im.loading="lazy";im.decoding="async";im.src=src;im.alt="第 "+cur+" 期"+(ready?"封面":"預告圖");im.onclick=function(){show(src)};d.appendChild(im)}
+  var r=el("div","issue-content");
+  if(intl)r.appendChild(el("span","edition-label","INTERNATIONAL STUDENT EDITION"));
+  r.appendChild(el("h3",null,intl?"Issue "+cur+"・國際生專刊":"第 "+cur+" 期"));
+  r.appendChild(el("p",null,(ready?"出刊日期：":"預計出刊 / Expected publication: ")+pdisp(i)));
+  r.appendChild(el("p",null,(intl?"Themes / 欄目：":"欄目：")+i.th.join("、")));
+  if(!ready){
+    r.appendChild(bilingual("span","edition-status","即將推出","Coming Soon"));
+    r.appendChild(el("p","edition-note","The international student edition is being prepared. 正在編輯製作中，正式出刊後即可閱讀。"));
+    d.appendChild(r);b.appendChild(d);return;
+  }
   r.appendChild(el("p",null,"收錄 "+ART.filter(function(a){return a.issue===cur}).length+" 篇"));
-  var actions=el("div","issue-actions"),pdf=issuePdf(i);if(pdf){var ra=bilingual("a","mini","閱讀本期全文 ↗","Read Full Issue");ra.href=pdf;ra.target="_blank";ra.rel="noopener";actions.appendChild(ra)}
-  if(okForm(i.form)){var fa=bilingual("a","btn","投票與回應 ↗","Vote & Respond");fa.href=i.form;fa.target="_blank";fa.rel="noopener";actions.appendChild(fa)}
+  var actions=el("div","issue-actions"),pdf=issuePdf(i);if(pdf){var ra=intl?bilingual("a","mini","Read Full Issue ↗","閱讀本期全文"):bilingual("a","mini","閱讀本期全文 ↗","Read Full Issue");ra.href=pdf;ra.target="_blank";ra.rel="noopener";actions.appendChild(ra)}
+  if(okForm(i.form)){var fa=intl?bilingual("a","btn","Vote & Respond ↗","投票與回應"):bilingual("a","btn","投票與回應 ↗","Vote & Respond");fa.href=i.form;fa.target="_blank";fa.rel="noopener";actions.appendChild(fa)}
   if(actions.children.length)r.appendChild(actions);
   if(!okForm(i.form)){var fm=ISSUES.filter(function(x){return okForm(x.form)}).map(function(x){return x.n});var mn=fm.length?Math.min.apply(null,fm):0;
     r.appendChild(el("p","note",mn&&i.n<mn?"票選與回應從第 "+mn+" 期開始。":"投票與回應表單準備中"))}
@@ -663,7 +710,7 @@ function link(a,cls){
   }else if(pdf&&canUseLocal&&target){
     u="reader.html?issue="+n+"&page="+target+"&title="+encodeURIComponent(a.title);
   }
-  if(u){var k=bilingual("a",cls,direct||articlePage?"線上閱讀 ↗":"線上閱讀（本期全文） ↗",direct||articlePage?"Read Online":"Read Full Issue");k.href=u;k.target="_blank";k.rel="noopener";return k}
+  if(u){var k=isInternational(i)?bilingual("a",cls,direct||articlePage?"Read Online ↗":"Read Full Issue ↗",direct||articlePage?"線上閱讀":"閱讀本期全文"):bilingual("a",cls,direct||articlePage?"線上閱讀 ↗":"線上閱讀（本期全文） ↗",direct||articlePage?"Read Online":"Read Full Issue");k.href=u;k.target="_blank";k.rel="noopener";return k}
 }
 
 var showAll={};
@@ -684,10 +731,11 @@ function drawTop(){
 
 function drawList(){
   var box=$("list");box.textContent="";var q=bq.toLowerCase();
-  var l=ART.filter(function(a){return (!cur||a.issue===cur)&&(!bcat||tagsOf(a).indexOf(bcat)>=0)&&(!q||(a.title+a.author+(a.sum||"")).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return b.issue-a.issue||a.ts-b.ts});
+  var l=ART.filter(function(a){return publishedArticle(a)&&(!cur||a.issue===cur)&&(!bcat||tagsOf(a).indexOf(bcat)>=0)&&(!q||(a.title+a.author+(a.sum||"")).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return b.issue-a.issue||a.ts-b.ts});
   $("more").hidden=l.length<=shown;l=l.slice(0,shown);
+  if(cur&&isPreview(find(cur)))return;
   if(!l.length){box.appendChild(el("p","note",cur&&!bcat&&!q?"本期文章尚未上架，敬請期待。":"沒有符合的文章"));return}
-  l.forEach(function(a){var d=el("div","art"),content=el("div","art-content");d.appendChild(content);content.appendChild(el("h3",null,a.title));content.appendChild(el("div","by","第 "+a.issue+" 期・"+a.theme+(/[｜|]/.test(a.theme||"")?"・":"｜")+a.author));
+  l.forEach(function(a){var d=el("div","art"+(isInternational(find(a.issue))?" art--international":"")),content=el("div","art-content");d.appendChild(content);content.appendChild(el("h3",null,a.title));content.appendChild(el("div","by","第 "+a.issue+" 期・"+a.theme+(/[｜|]/.test(a.theme||"")?"・":"｜")+a.author));
     if(a.cats&&a.cats.length){var tg=el("div","row art-tags");a.cats.forEach(function(t){tg.appendChild(el("span","st",t))});content.appendChild(tg)}
     if(a.sum)content.appendChild(el("p",null,a.sum));
     var lk=link(a,"mini");if(lk){var action=el("div","art-action");action.appendChild(lk);d.appendChild(action)}
@@ -702,11 +750,12 @@ if(DEMO){RES=[{n:50,title:"原來，成長不一定要很耀眼",votes:12},{n:50
   FB=[{n:50,text:"謝謝作者分享，讀完很有共鳴！\n希望多一些這樣的文章。",date:"2026-12-12"},{n:50,text:"封面故事的照片很好看",date:"2026-12-13"},{n:49,text:"戒菸系列的文章很實用，推薦給朋友了",date:"2026-12-05"}];
   var bn=el("div","note","範例模式：這裡的票數與讀者回饋都是示範資料，不是真實結果。");bn.style.cssText="text-align:center;background:var(--soft);padding:8px;margin:0;color:var(--text)";document.body.insertBefore(bn,document.body.firstChild)}
 draw();
+if(!DEMO&&!SHEET_ID)checkInternationalPdf();
 if(SHEET_ID&&window.fetch&&!DEMO){
   $("src").textContent="資料來源：讀取試算表中……";
   var names=["期別","文章","分類","票選結果","讀者回饋"];
   Promise.all(names.map(function(n){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet="+encodeURIComponent(n)).then(function(r){if(!r.ok)throw new Error("http");return r.text()}).then(function(t){return objs(parseCSV(t))}).catch(function(e){if(n==="讀者回饋")return [];throw e})}))
-  .then(function(a){var d=fromRows(a[0],a[1],a[2],a[3],a[4]);if(!d.issues.length||!d.articles.length){$("src").textContent="資料來源：內建備份（試算表內容讀取不完整：期別 "+d.issues.length+" 筆、文章 "+d.articles.length+" 筆）";return}ISSUES=d.issues;ART=d.articles;CATS=d.cats;RES=d.results;FB=d.feedback;if(!find(cur)||!isRead(find(cur))){var r=RD();if(mode==="read")cur=r.length?r[r.length-1].n:0}draw();$("src").textContent="資料來源：試算表（"+d.issues.length+" 期、"+d.articles.length+" 篇文章、"+d.results.length+" 筆票選資料、"+d.feedback.length+" 則讀者回饋）"})
+  .then(function(a){var d=fromRows(a[0],a[1],a[2],a[3],a[4]);if(!d.issues.length||!d.articles.length){$("src").textContent="資料來源：內建備份（試算表內容讀取不完整：期別 "+d.issues.length+" 筆、文章 "+d.articles.length+" 筆）";return}ISSUES=d.issues;ART=d.articles;CATS=d.cats;RES=d.results;FB=d.feedback;if(cur&&(!find(cur)||(!isRead(find(cur))&&!isPreview(find(cur))))){var r=RD();if(mode==="read")cur=r.length?r[r.length-1].n:0}draw();checkInternationalPdf();$("src").textContent="資料來源：試算表（"+d.issues.length+" 期、"+d.articles.length+" 篇文章、"+d.results.length+" 筆票選資料、"+d.feedback.length+" 則讀者回饋）"})
   .catch(function(e){$("src").textContent="資料來源：內建備份（試算表讀取失敗："+((e&&e.message)||e)+"）"})
 }
 })();
