@@ -371,17 +371,7 @@ body[data-mode="call"] .brand-btn.secondary:hover {
 
 
 /* 最新期別優先，歷期內容由讀者主動展開 */
-.history-toggle{margin-top:6px;text-align:left;background:var(--surface);color:var(--accent);max-width:100%}
-.history-panel{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-.history-panel[hidden]{display:none}
-.history-panel label{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
-.history-panel select{width:100%;max-width:280px;margin-bottom:14px}
-.history-panel .vc{margin-bottom:0}
-.history-panel .fb:last-child{margin-bottom:0}
-#voice-history:empty{display:none}
 .voice-issue{font-size:17px;margin:0 0 10px}
-@media(max-width:560px){.history-panel{padding:12px}.history-panel select{max-width:none}}
-
 
 /* 文章卡片：資訊在左，雙語閱讀按鈕在右；沒有連結時資訊使用整列。 */
 .list{gap:10px}
@@ -548,12 +538,11 @@ body[data-mode="call"] .brand-btn.secondary:hover {
   <section data-m="read" id="voices">
     <div class="section-intro section-intro--voices">
       <div><h2>讀者有話說<span class="section-en" lang="en">Reader Voices</span></h2>
-        <p class="note">這裡是讀者寫給作品與作者的話，經編輯挑選並匿名公開。預設顯示最新一期回饋，歷期內容可展開查看。</p></div>
+        <p class="note">這裡是讀者寫給作品與作者的話，經編輯挑選並匿名公開。隨上方所選期別顯示回饋；選擇全部期別時，顯示最新一期已公開的回饋。</p></div>
       <div class="section-sticker"><img class="section-mascot" src="mascot-computer.webp" width="1233" height="731" alt="" loading="lazy" decoding="async"></div>
     </div>
     <div id="voice"></div>
     <div class="row" style="justify-content:center;margin:12px 0"><button class="btn" id="vmore" hidden>顯示更多<span class="ui-en" lang="en">Show More</span></button></div>
-    <div id="voice-history"></div>
   </section>
   <section data-m="read" id="survey">
     <h2>我們想聽聽你的想法<span class="section-en" lang="en">Share Your Thoughts</span></h2>
@@ -660,36 +649,22 @@ $("lb").onclick=function(){this.style.display="none"};
 function go(m){mode=m;draw();try{history.replaceState(null,"",m==="call"?"#call":manualIssue?(cur?"#issue-"+cur:"#read"):location.pathname+location.search)}catch(e){}}
 function setIssue(n){columnOpen=Object.create(null);cur=n;manualIssue=true;sharedArticle=null;sharedScrolled=false;bcat="";bq="";$("bq").value="";shown=20;draw();try{history.replaceState(null,"",n?"#issue-"+n:"#read")}catch(e){}}
 function draw(){document.body.dataset.mode=mode;drawNav();if(mode==="call"){drawWall()}else{drawFilters();drawInfo();drawList();drawTop();drawVoice()}}
-// 歷期清單只展開一個期別；資料來源與票數、留言內容皆維持原樣。
-var voiceArchive={open:false,selected:"",limit:6},rankArchive={open:false,selected:"",limit:6};
-function issueKeys(list){return Array.from(new Set(list.map(function(x){return Number(x.n)}).filter(function(n){return Number.isInteger(n)&&n>0}))).sort(function(a,b){return b-a})}
+// The issue selector controls articles, results and feedback together. In All Issues,
+ // each section shows the latest published issue for which actual data exists.
+function issueKeys(list){return Array.from(new Set(list.map(function(x){return Number(x.n)}).filter(function(n){return Number.isInteger(n)&&n>0&&isRead(find(n))}))).sort(function(a,b){return b-a})}
 function focusHistory(id){var item=$(id);if(item){try{item.focus({preventScroll:true})}catch(e){item.focus()}}}
-function renderHistory(root,keys,state,kind,render,redraw){
-  if(!keys.length){state.open=false;state.selected="";return}
-  if(keys.indexOf(state.selected)<0){state.selected=keys[0];state.limit=6}
-  var isRank=kind==="rank",toggleId=kind+"-history-toggle",panelId=kind+"-history-panel",selectId=kind+"-history-select";
-  var toggle=bilingual("button","mini history-toggle",state.open?(isRank?"收起歷期票選結果":"收起歷期讀者回饋"):(isRank?"查看歷期票選結果":"查看歷期讀者回饋"),state.open?(isRank?"Hide Past Results":"Hide Past Feedback"):(isRank?"Past Results":"Past Feedback"));
-  toggle.type="button";toggle.id=toggleId;toggle.setAttribute("aria-expanded",String(state.open));toggle.setAttribute("aria-controls",panelId);
-  toggle.onclick=function(){state.open=!state.open;redraw();focusHistory(toggleId)};
-  root.appendChild(toggle);
-  var panel=el("div","history-panel");panel.id=panelId;panel.hidden=!state.open;root.appendChild(panel);
-  if(!state.open)return;
-  var label=el("label",null,"選擇歷期期別 / Select Past Issue");label.htmlFor=selectId;panel.appendChild(label);
-  var select=el("select");select.id=selectId;keys.forEach(function(n){var option=el("option",null,"第 "+n+" 期 / Issue "+n);option.value=String(n);select.appendChild(option)});
-  select.value=String(state.selected);
-  select.onchange=function(){state.selected=Number(select.value);state.limit=6;redraw();focusHistory(selectId)};panel.appendChild(select);
-  render(panel,state.selected);
-}
+var lastVoiceIssue=null,lastVoiceSelection=null;
 function drawVoice(){
-  var o=$("voice"),archive=$("voice-history"),keys=issueKeys(FB);o.textContent="";archive.textContent="";
-  var latest=keys[0],l=feedbackOf(latest);$("vmore").hidden=l.length<=vshown;statusNote(o,"feedback");if(sheetState.feedback!=="ok"&&!keys.length)return;
-  if(!keys.length){o.appendChild(el("p","note","讀者回饋經編輯挑選後，會公開在這裡。"));return}
-  o.appendChild(el("h3","voice-issue","第 "+latest+" 期 / Issue "+latest));
+  var o=$("voice"),keys=issueKeys(FB),selected=cur||keys[0],l=keys.indexOf(selected)>=0?feedbackOf(selected):[];o.textContent="";
+  if(lastVoiceIssue!==selected||lastVoiceSelection!==cur){lastVoiceIssue=selected;lastVoiceSelection=cur;vshown=6}
+  $("vmore").hidden=l.length<=vshown;
+  statusNote(o,"feedback");
+  if(selected)o.appendChild(el("h3","voice-issue","第 "+selected+" 期 / Issue "+selected));
+  if(!l.length){
+    if(sheetState.feedback==="ok")o.appendChild(el("p","note",cur?"期待你的閱讀分享！ / We look forward to your feedback!":"讀者回饋經編輯挑選後，會公開在這裡。 / Published feedback will appear here."));
+    return;
+  }
   renderFeedback(o,l,vshown);
-  renderHistory(archive,keys.slice(1),voiceArchive,"voice",function(panel,n){
-    var older=feedbackOf(n);renderFeedback(panel,older,voiceArchive.limit);
-    if(older.length>voiceArchive.limit){var b=bilingual("button","mini","顯示更多","Show More");b.type="button";b.onclick=function(){voiceArchive.limit+=6;drawVoice()};panel.appendChild(b)}
-  },drawVoice);
 }
 function feedbackOf(n){return FB.filter(function(f){return Number(f.n)===n}).sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))})}
 function renderFeedback(root,list,limit){list.slice(0,limit).forEach(function(f){var c=el("div","fb");c.appendChild(el("p",null,f.text));c.appendChild(el("span","note","第 "+f.n+" 期"+(f.date?"・"+f.date:"")));root.appendChild(c)})}
@@ -768,7 +743,13 @@ function link(a,cls){
 var showAll={};
 function drawTop(){
   var o=$("top");o.textContent="";var keys=issueKeys(RES),g={};RES.forEach(function(r){var n=Number(r.n);(g[n]=g[n]||[]).push(r)});
-  statusNote(o,"results");if(!keys.length){if(sheetState.results==="ok")o.appendChild(el("p","note","票選結果公布後，會顯示在這裡。"));return}
+  var selected=cur||keys[0];
+  statusNote(o,"results");
+  if(keys.indexOf(selected)<0){
+    if(selected)o.appendChild(el("h3","voice-issue","第 "+selected+" 期 / Issue "+selected));
+    if(sheetState.results==="ok")o.appendChild(el("p","note",cur?"本期票選結果尚未公布。 / Results not published yet.":"票選結果公布後，會顯示在這裡。 / Published results will appear here."));
+    return;
+  }
   function renderRank(root,n){
     var l=g[n].slice().sort(function(a,b){return b.votes-a.votes}),tot=l.reduce(function(sum,r){return sum+r.votes},0),mx=l[0].votes||1,box=el("div","vc"),all=!!showAll[n],medal=["🥇 ","🥈 ","🥉 "];
     box.appendChild(el("h3",null,"第 "+n+" 期　共 "+tot+" 票"));
@@ -777,8 +758,7 @@ function drawTop(){
     if(l.length>5){var b=bilingual("button","mini",all?"只看前 5 名":"顯示全部 "+l.length+" 篇",all?"Top 5":"Show All "+l.length);b.onclick=function(){showAll[n]=!all;drawTop()};box.appendChild(b)}
     root.appendChild(box);
   }
-  renderRank(o,keys[0]);
-  renderHistory(o,keys.slice(1),rankArchive,"rank",renderRank,drawTop);
+  renderRank(o,selected);
 }
 
 var shareTimer;
