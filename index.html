@@ -382,6 +382,43 @@ body[data-mode="call"] .brand-btn.secondary:hover {
 .voice-issue{font-size:17px;margin:0 0 10px}
 @media(max-width:560px){.history-panel{padding:12px}.history-panel select{max-width:none}}
 
+
+/* 文章卡片：資訊在左，雙語閱讀按鈕在右；沒有連結時資訊使用整列。 */
+.list{gap:10px}
+.art{display:flex;align-items:center;gap:18px;padding:14px 18px}
+.art-content{flex:1 1 0;min-width:0}
+.art-content h3{margin:0;font-size:18px;line-height:1.45;overflow-wrap:anywhere}
+.art-content .by{margin:3px 0 5px;overflow-wrap:anywhere}
+.art-tags{gap:5px;flex-wrap:wrap}
+.art-content p{margin:6px 0 0;font-size:14px;line-height:1.55}
+.art-action{flex:0 0 auto;max-width:34%;align-self:center}
+.art-action .mini{display:block;text-align:center;min-width:108px;max-width:100%;padding:7px 11px;line-height:1.35;overflow-wrap:anywhere;color:var(--accent);background:var(--soft);border-color:var(--line)}
+.art-action .mini:hover{border-color:var(--accent)}
+.art-action .mini .ui-en{font-size:11px}
+@media(max-width:560px){
+  .list{gap:8px}.art{padding:12px;gap:10px}
+  .art-content h3{font-size:16px;line-height:1.45}
+  .art-content .by{font-size:12px;line-height:1.5}
+  .art-content p{font-size:13px}
+  .art-action{flex:0 0 clamp(76px,25vw,106px);max-width:32%}
+  .art-action .mini{width:100%;min-width:0;padding:7px 5px;font-size:13px;min-height:44px}
+  .art-action .mini .ui-en{font-size:10px}
+}
+@media(max-width:340px){.art{padding:10px;gap:7px}.art-action{flex-basis:74px}}
+
+
+/* 期刊操作列：全文閱讀與讀者投票並排，保持等高、雙語及大觸控範圍。 */
+.issue-content{flex:1 1 auto;min-width:0;width:100%}
+.issue-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:380px;margin-top:10px}
+.issue-actions>a{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;min-height:44px;line-height:1.35;padding:7px 10px;text-decoration:none;overflow-wrap:anywhere}
+.issue-actions>a .ui-en{margin-top:2px;line-height:1.25}
+.issue-actions+.note{margin-top:8px}
+@media(max-width:560px){
+ .issue-actions{max-width:none;gap:7px}
+ .issue-actions>a{padding:7px 5px;font-size:13px;min-height:46px}
+ .issue-actions>a .ui-en{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -487,7 +524,7 @@ function nd(s){var m=/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(s||"");return m?m[1]
 function sp(s){return (s||"").split(/[、,，;；]/).map(function(x){return x.trim()}).filter(Boolean)}
 function fromRows(I,A,C,R,F){
   var issues=I.filter(function(r){return +r["期別"]}).map(function(r){return {n:+r["期別"],t:r["專刊名稱"],th:sp(r["欄目或徵稿主題"]),s:nd(r["徵稿開始"]),e:nd(r["徵稿結束"]),p:nd(r["出刊日"]),pdisp:r["出刊日顯示"],url:r["PDF網址"],form:r["票選表單網址"],img:r["圖片網址"]}}).sort(function(a,b){return a.n-b.n});
-  var articles=A.filter(function(r){return r["標題"]&&+r["期別"]}).map(function(r,i){return {id:"a"+i,issue:+r["期別"],theme:r["欄目"],title:r["標題"],author:r["作者"],cats:sp(r["分類"]),sum:r["簡介"],link:r["閱讀連結"],pg:+r["頁碼"]||0,ts:i}});
+  var articles=A.filter(function(r){return r["標題"]&&+r["期別"]}).map(function(r,i){return {id:"a"+i,issue:+r["期別"],theme:r["欄目"],title:r["標題"],author:r["作者"],cats:sp(r["分類"]),sum:r["簡介"],link:r["閱讀連結"],pg:+r["頁碼"]||0,pdfPage:+r["PDF頁碼"]||0,ts:i}});
   var cats=C.map(function(r){return r["分類"]}).filter(Boolean);
   var feedback=(F||[]).filter(function(r){return +r["期別"]&&r["回饋"]}).map(function(r){return {n:+r["期別"],text:r["回饋"],date:nd(r["日期"])}});
   var results=R.filter(function(r){return +r["期別"]&&r["標題"]}).map(function(r){return {n:+r["期別"],title:r["標題"],votes:+r["票數"]||0}});
@@ -505,14 +542,34 @@ function status(i){var d=todayStr();return isRead(i)?"已出刊":d<i.s?"即將�
 function find(n){return ISSUES.filter(function(i){return i.n===n})[0]}
 function RD(){return ISSUES.filter(isRead)}
 function pdisp(i){return i.pdisp||roc(i.p)}
-function imgOf(i){return /^https:\/\//.test(i.img||"")?i.img:(IMG[i.n]||"")}
+// 試算表可填完整 HTTPS 網址或同目錄檔名；僅接受合法的期刊檔名。
+function validIssue(n){return Number.isSafeInteger(Number(n))&&Number(n)>0}
+function positivePage(n){var p=Number(n);return Number.isSafeInteger(p)&&p>0?p:0}
+function knownArchive(n){return n>=45&&n<=50}
+function localPdfName(n){return validIssue(n)?"issue-"+Number(n)+".pdf":""}
 function okUrl(u){return /^https:\/\//.test(u||"")}
+function imgOf(i){
+  var img=String(i.img||"").trim();
+  return okUrl(img)||/^[a-z0-9][a-z0-9._-]*\.(?:jpe?g|png|webp|gif|avif)$/i.test(img)?img:(IMG[i.n]||"")
+}
 function issuePdf(i){
-  if(!i)return "";
-  if(okUrl(i.url))return i.url;
-  // 第45至50期已有同目錄 PDF；試算表未提供網址時使用本地檔案。
-  if(isRead(i)&&i.n>=45&&i.n<=50)return "issue-"+i.n+".pdf";
+  if(!i||!validIssue(i.n))return "";
+  var name=localPdfName(i.n),url=String(i.url||"").trim();
+  if(okUrl(url)||url===name)return url;
+  // 歷史期刊有已確認的本地 PDF；新期別必須填 PDF網址以避免尚未上傳時出現失效連結。
+  if(isRead(i)&&knownArchive(i.n))return name;
   return "";
+}
+function samePdf(a,b){
+  if(!a||!b)return false;
+  try{var x=new URL(a,document.baseURI),y=new URL(b,document.baseURI);
+    return x.origin===y.origin&&x.pathname===y.pathname&&/\.pdf$/i.test(x.pathname)}
+  catch(e){return false}
+}
+function pdfAnchor(url){try{var m=/(?:^#|&)page=(\d+)(?:&|$)/i.exec(new URL(url,document.baseURI).hash);return m?positivePage(m[1]):0}catch(e){return 0}}
+function withPdfPage(url,page){
+  if(!page)return url;
+  return url.split("#")[0]+"#page="+page
 }
 function okForm(u){return /^https:\/\/(docs\.google\.com|forms\.gle)\//.test(u||"")}
 var mode="read",cur=0,bcat="",bq="",shown=20;
@@ -575,39 +632,40 @@ function drawFilters(){
   CATS.concat(extra,["未分類"]).forEach(function(x){if(counts[x]||x!=="未分類")cc(x,x,counts[x]||0)})}
 function drawInfo(){var i=find(cur),b=$("info");b.textContent="";if(!i||!isRead(i))return;
   var d=el("div","info"),src=imgOf(i);if(src){var im=new Image();im.loading="lazy";im.decoding="async";im.src=src;im.alt="第 "+cur+" 期封面";im.onclick=function(){show(src)};d.appendChild(im)}
-  var r=el("div");r.appendChild(el("h3",null,"第 "+cur+" 期"));r.appendChild(el("p",null,"出刊日期："+pdisp(i)));r.appendChild(el("p",null,"欄目："+i.th.join("、")));
+  var r=el("div","issue-content");r.appendChild(el("h3",null,"第 "+cur+" 期"));r.appendChild(el("p",null,"出刊日期："+pdisp(i)));r.appendChild(el("p",null,"欄目："+i.th.join("、")));
   r.appendChild(el("p",null,"收錄 "+ART.filter(function(a){return a.issue===cur}).length+" 篇"));
-  var pdf=issuePdf(i);if(pdf){var ra=bilingual("a","mini","閱讀本期全文 ↗","Read Full Issue");ra.href=pdf;ra.target="_blank";ra.rel="noopener";ra.style.display="inline-block";ra.style.marginTop="6px";r.appendChild(ra)}
-  if(okForm(i.form)){var fa=bilingual("a","btn","投票與回應 ↗","Vote & Respond");fa.href=i.form;fa.target="_blank";fa.rel="noopener";fa.style.cssText="display:inline-block;margin-top:8px;text-decoration:none";r.appendChild(document.createElement("br"));r.appendChild(fa)}
-  else{var fm=ISSUES.filter(function(x){return okForm(x.form)}).map(function(x){return x.n});var mn=fm.length?Math.min.apply(null,fm):0;
+  var actions=el("div","issue-actions"),pdf=issuePdf(i);if(pdf){var ra=bilingual("a","mini","閱讀本期全文 ↗","Read Full Issue");ra.href=pdf;ra.target="_blank";ra.rel="noopener";actions.appendChild(ra)}
+  if(okForm(i.form)){var fa=bilingual("a","btn","投票與回應 ↗","Vote & Respond");fa.href=i.form;fa.target="_blank";fa.rel="noopener";actions.appendChild(fa)}
+  if(actions.children.length)r.appendChild(actions);
+  if(!okForm(i.form)){var fm=ISSUES.filter(function(x){return okForm(x.form)}).map(function(x){return x.n});var mn=fm.length?Math.min.apply(null,fm):0;
     r.appendChild(el("p","note",mn&&i.n<mn?"票選與回應從第 "+mn+" 期開始。":"投票與回應表單準備中"))}
   d.appendChild(r);b.appendChild(d)}
 // 即使試算表未填頁碼，歷期文章仍使用已核對的內建頁碼。
 var archivePages=new Map(DATA.articles.filter(function(a){return a.issue>=45&&a.issue<=49&&a.pg>0}).map(function(a){return [JSON.stringify([a.issue,a.title]),a.pg]}));
 function link(a,cls){
-  var i=find(a.issue),pdf=issuePdf(i),direct=okUrl(a.link),pg=Number(a.pg)>0?Number(a.pg):archivePages.get(JSON.stringify([a.issue,a.title])),page=Number(pg)>0;
-  var u=direct?a.link:(pdf?(page?pdf+"#page="+(2+Math.ceil(pg/2)):pdf):"");
-  // 以網站自己的 PDF 閱讀器定位頁面，避免手機內建 PDF 閱讀器忽略 #page。
-  // 保留直接閱讀連結（非本期 PDF）、全文連結與未來期別的原有行為。
-  if(a.issue>=45&&a.issue<=50){
-    var targetPage=page?2+Math.ceil(pg/2):0;
-    var localFile="issue-"+a.issue+".pdf";
-    var localUrl=new URL(localFile,location.href);
-    var sameIssuePdf=!direct;
-    if(direct){
-      try{
-        var original=new URL(u,location.href),base=new URL(pdf||localFile,location.href);
-        sameIssuePdf=(original.origin===localUrl.origin&&original.pathname===localUrl.pathname)||(original.origin===base.origin&&original.pathname===base.pathname&&/\.pdf$/i.test(original.pathname));
-        var match=/(?:^#|&)page=(\d+)(?:&|$)/i.exec(original.hash);
-        targetPage=match?Number(match[1]):0;
-      }catch(e){sameIssuePdf=false}
+  var i=find(a.issue),n=Number(a.issue),pdf=issuePdf(i),localFile=localPdfName(n);
+  var raw=String(a.link||"").trim();
+  var direct=okUrl(raw)||(localFile&&raw.split("#")[0]===localFile);
+  // 新期別以 PDF頁碼（PDF 閱讀器從 1 開始顯示的實際頁碼）為準；舊刊仍可使用已核對的印刷頁碼。
+  var explicit=positivePage(a.pdfPage),pg=Number(a.pg)>0?Number(a.pg):archivePages.get(JSON.stringify([a.issue,a.title]));
+  var target=explicit||(knownArchive(n)&&Number(pg)>0?2+Math.ceil(pg/2):0);
+  var canUseLocal=Boolean(localFile&&(knownArchive(n)||samePdf(pdf,localFile)));
+  var u=direct?raw:(pdf?withPdfPage(pdf,target):"");
+  var articlePage=Boolean(target);
+  if(direct){
+    // 非 PDF 文章連結及外站文章原樣保留；直接指定的 PDF #page 優先於試算表頁碼。
+    var isLocalDirect=samePdf(raw,localFile),sameArchivePdf=knownArchive(n)&&samePdf(raw,pdf);
+    var directPage=pdfAnchor(raw)||explicit;
+    if((isLocalDirect||sameArchivePdf)&&directPage){
+      target=directPage;canUseLocal=true;
+      u="reader.html?issue="+n+"&page="+target+"&title="+encodeURIComponent(a.title);
     }
-    if(sameIssuePdf&&targetPage>0){
-      u="reader.html?issue="+a.issue+"&page="+targetPage+"&title="+encodeURIComponent(a.title);
-    }
+  }else if(pdf&&canUseLocal&&target){
+    u="reader.html?issue="+n+"&page="+target+"&title="+encodeURIComponent(a.title);
   }
-  if(u){var k=bilingual("a",cls,direct||page?"線上閱讀 ↗":"線上閱讀（本期全文） ↗",direct||page?"Read Online":"Read Full Issue");k.href=u;k.target="_blank";k.rel="noopener";return k}
+  if(u){var k=bilingual("a",cls,direct||articlePage?"線上閱讀 ↗":"線上閱讀（本期全文） ↗",direct||articlePage?"Read Online":"Read Full Issue");k.href=u;k.target="_blank";k.rel="noopener";return k}
 }
+
 var showAll={};
 function drawTop(){
   var o=$("top");o.textContent="";var keys=issueKeys(RES),g={};RES.forEach(function(r){var n=Number(r.n);(g[n]=g[n]||[]).push(r)});
@@ -629,10 +687,10 @@ function drawList(){
   var l=ART.filter(function(a){return (!cur||a.issue===cur)&&(!bcat||tagsOf(a).indexOf(bcat)>=0)&&(!q||(a.title+a.author+(a.sum||"")).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return b.issue-a.issue||a.ts-b.ts});
   $("more").hidden=l.length<=shown;l=l.slice(0,shown);
   if(!l.length){box.appendChild(el("p","note",cur&&!bcat&&!q?"本期文章尚未上架，敬請期待。":"沒有符合的文章"));return}
-  l.forEach(function(a){var d=el("div","art");d.appendChild(el("h3",null,a.title));d.appendChild(el("div","by","第 "+a.issue+" 期・"+a.theme+(/[｜|]/.test(a.theme||"")?"・":"｜")+a.author));
-    if(a.cats&&a.cats.length){var tg=el("div","row");tg.style.marginBottom="8px";a.cats.forEach(function(t){tg.appendChild(el("span","st",t))});d.appendChild(tg)}
-    if(a.sum)d.appendChild(el("p",null,a.sum));
-    var lk=link(a,"mini");if(lk){var row=el("div","row");row.appendChild(lk);d.appendChild(row)}
+  l.forEach(function(a){var d=el("div","art"),content=el("div","art-content");d.appendChild(content);content.appendChild(el("h3",null,a.title));content.appendChild(el("div","by","第 "+a.issue+" 期・"+a.theme+(/[｜|]/.test(a.theme||"")?"・":"｜")+a.author));
+    if(a.cats&&a.cats.length){var tg=el("div","row art-tags");a.cats.forEach(function(t){tg.appendChild(el("span","st",t))});content.appendChild(tg)}
+    if(a.sum)content.appendChild(el("p",null,a.sum));
+    var lk=link(a,"mini");if(lk){var action=el("div","art-action");action.appendChild(lk);d.appendChild(action)}
     box.appendChild(d)})}
 $("bq").oninput=function(){bq=this.value.trim();shown=20;drawList()};
 $("more").onclick=function(){shown+=20;drawList()};

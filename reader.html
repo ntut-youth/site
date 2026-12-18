@@ -26,14 +26,14 @@ button,input{font:inherit;color:var(--ink);border:1px solid var(--line);backgrou
 <button id="minus" disabled aria-label="縮小 / Zoom Out">−</button><button id="fit" disabled>適應寬度<span class="tool-en" lang="en">Fit Width</span></button><button id="plus" disabled aria-label="放大 / Zoom In">＋</button>
 </nav>
 <div id="status" role="status" aria-live="polite">正在載入指定頁面……</div>
-<p id="hint">原刊採跨頁排版，可放大閱讀或左右滑動。</p>
+<p id="hint">可放大閱讀或左右滑動；PDF 頁碼以閱讀器所顯示的實際頁次為準。</p>
 <div id="viewport"><canvas id="canvas" hidden aria-label="期刊頁面"></canvas></div>
 <script>
 (function(){
   var q=new URLSearchParams(location.search),issue=Number(q.get('issue')),requested=Number(q.get('page')),title=q.get('title');
   var status=document.getElementById('status'),original=document.getElementById('original');
-  if(!Number.isInteger(issue)||issue<45||issue>50){status.textContent='無法辨識期別，請返回文章列表。';return;}
-  requested=Number.isInteger(requested)&&requested>0?requested:1;
+  if(!Number.isSafeInteger(issue)||issue<1){status.textContent='無法辨識期別，請返回文章列表。';return;}
+  requested=Number.isSafeInteger(requested)&&requested>0?requested:1;
   document.getElementById('title').textContent=title||('第 '+issue+' 期');
   document.getElementById('back').href='./#issue-'+issue;
   original.href='issue-'+issue+'.pdf#page='+requested;
@@ -97,7 +97,7 @@ if(config){
     const pdfjs=await import('./pdf-engine.js');
     pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdf-worker.js',location.href).href;
     doc=await pdfjs.getDocument({url:'issue-'+config.issue+'.pdf',isEvalSupported:false,useWasm:false}).promise;
-    if(number>doc.numPages){clearTimeout(window.readerTimeout);status.textContent='文章頁碼超出本期範圍，請開啟原始 PDF。';}
+    if(number>doc.numPages){clearTimeout(window.readerTimeout);number=1;await draw();status.textContent='指定頁碼超出本期範圍，已轉至第 1 頁。請核對試算表的 PDF頁碼。';}
     else await draw();
   }catch(error){
     clearTimeout(window.readerTimeout);
