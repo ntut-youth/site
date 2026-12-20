@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<base href="https://ntut-youth.github.io/site/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>北科青年雙月刊・讀者互動區</title>
@@ -459,6 +460,142 @@ body[data-mode="call"] .brand-btn.secondary:hover {
 .article-column--international .column-head{background:#e8eff6;color:#304b68}
 @media(prefers-color-scheme:dark){.article-column--international .column-head{background:#32465b;color:#dce9f5}}
 @media(max-width:560px){.column-head{padding:10px 12px;gap:8px;font-size:15px}.column-panel{padding:7px;gap:7px}}
+
+/* Submission page: responsive, independent of reader layout */
+[data-m="call"] .wall{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.call-card{display:grid;grid-template-columns:155px minmax(0,1fr);gap:22px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;align-items:start}
+.call-card.is-active{border-color:var(--ok);box-shadow:0 4px 18px #00000008}
+.call-card.is-intl{border-color:#ba9650}
+.call-poster{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in;color:inherit;text-align:center}
+.call-poster img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--bg);border-radius:9px}
+.call-poster small{font-size:11px;display:block;margin-top:3px;color:var(--muted)}
+.call-content{min-width:0}.call-content h3{font-size:23px;margin:5px 0 0;line-height:1.35}.call-content p{margin:5px 0}
+.call-state{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.call-state strong{background:var(--soft);border-radius:999px;padding:3px 10px;color:var(--accent)}
+.is-active .call-state strong{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.call-dates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.call-dates small{display:block;color:var(--muted);font-size:12px}.call-dates b{font-size:14px;display:block;overflow-wrap:anywhere}
+.call-themes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.call-theme{border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-size:13px;overflow-wrap:anywhere}
+.call-future{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:0 13px}
+.call-future summary{font-weight:700;cursor:pointer;padding:13px 3px;color:var(--text)}
+.call-future-list{display:grid;gap:10px;padding-bottom:13px}
+.call-future .call-card{grid-template-columns:90px minmax(0,1fr);gap:14px;padding:12px;box-shadow:none}.call-future .call-content h3{font-size:18px}
+.submit-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.submit-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px;min-width:0}
+.submit-card h3{margin:0 0 10px;font-size:17px}.submit-step{font-size:12px;color:var(--muted);font-weight:700;display:block}
+.submit-templates{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 0}
+.submit-templates a{display:inline-flex;gap:6px;align-items:center;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px}
+.submit-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.submit-fields .full{grid-column:1/-1}
+.submit-fields label{display:block;font-weight:650;font-size:14px;margin:0 0 4px;color:var(--text)}
+.submit-fields input,.submit-fields select{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.submit-file{border:1px dashed var(--line);background:var(--bg);padding:13px;border-radius:8px;overflow-wrap:anywhere;margin:7px 0 10px;font-size:14px;min-height:54px;user-select:all}
+.submit-actions{display:grid;gap:9px;margin-top:14px}.submit-actions .btn{width:100%;justify-content:center;text-align:center;white-space:normal}
+.submit-actions .off,.submit-actions button:disabled{opacity:.48;cursor:not-allowed;pointer-events:none}
+.submit-hint{font-size:13px;color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}
+.submit-rule{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}
+#tools{scroll-margin-top:25px}#tools label:focus-within{color:var(--accent)}
+@media(max-width:680px){.call-card{grid-template-columns:100px minmax(0,1fr);gap:12px;padding:13px}.call-content h3{font-size:19px}.call-dates{grid-template-columns:1fr;gap:6px;margin:8px 0}.call-theme{font-size:12px;padding:2px 6px}.call-future .call-card{grid-template-columns:74px minmax(0,1fr);gap:10px}.submit-layout{grid-template-columns:1fr;gap:12px}.submit-card{padding:15px}.call-card .btn{width:100%;text-align:center;justify-content:center;white-space:normal}.submit-fields{gap:9px}}
+@media(max-width:350px){.call-card,.call-future .call-card{grid-template-columns:1fr}.call-poster{max-width:125px}.submit-fields{grid-template-columns:1fr}}
+
+.preview-flag{display:inline-block;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:2px 7px;margin-left:4px}
+.upload-group{margin-top:14px;border:1px dashed var(--line);background:var(--bg);border-radius:12px;padding:12px;min-width:0}
+.upload-group label{font-weight:700;font-size:14px;display:block;margin-bottom:10px;overflow-wrap:anywhere}
+.upload-required{font-size:11px;color:var(--muted);font-weight:500;display:inline-block;margin-left:4px}
+.upload-group input[type=file]{font:inherit;font-size:13px;width:100%;max-width:100%;color:var(--text);min-width:0}
+.upload-group input::file-selector-button{font:inherit;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px;cursor:pointer;margin-right:6px}
+.upload-filelist{font-size:13px;margin-top:8px;overflow-wrap:anywhere;white-space:pre-line;color:var(--text)}
+.upload-consent{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.upload-consent label{display:flex;gap:9px;align-items:flex-start;font-size:13px;cursor:pointer}
+.upload-consent input{width:19px;height:19px;flex:none;accent-color:var(--accent);margin:2px 0 0}
+.upload-consent small{color:var(--muted);font-size:11px}
+.upload-link{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;cursor:pointer}
+.upload-consent .upload-link{margin-left:28px}
+.upload-review,.upload-done{margin-top:12px;padding:14px;border:1px solid var(--line);background:var(--bg);border-radius:12px;overflow-wrap:anywhere}
+.upload-review[hidden],.upload-done[hidden],.upload-link[hidden]{display:none}
+.upload-review dl{display:grid;grid-template-columns:95px minmax(0,1fr);gap:6px 10px;font-size:13px;margin:7px 0}
+.upload-review dt{color:var(--muted);font-weight:600}.upload-review dd{margin:0;white-space:pre-line}
+.upload-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.upload-review-actions button{flex:1;min-width:120px}
+.upload-done{border-color:var(--ok);color:var(--ok)}.upload-done p{margin:4px 0;font-size:13px}
+#t_upload_status[data-error="true"]{color:var(--accent);font-weight:650}
+.rules-warning{border-left:3px solid var(--accent);padding:6px 12px;margin:14px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.rules-warning p{margin:0 0 8px}.rules-warning ol{margin:0;padding-left:24px}
+#rules_heading{scroll-margin-top:25px}
+@media(max-width:420px){.upload-review dl{grid-template-columns:78px minmax(0,1fr)}.upload-review-actions{display:grid}}
+
+/* Guidelines layout only — preserve the submission and reading functions */
+#rules .rules-layout{display:grid;gap:12px;margin-top:16px;font-size:15px;line-height:1.65}
+#rules .rules-overview,#rules .rules-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#rules .rules-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0;padding:17px 18px}
+#rules .rules-card h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin:0 0 8px;font-size:16px;font-weight:750;line-height:1.45;color:var(--text)}
+#rules .rules-card h3 small{font-family:system-ui,sans-serif;font-size:11px;font-weight:500;color:var(--muted)}
+#rules .rules-card p{margin:0 0 7px}
+#rules .rules-card-divider{height:1px;background:var(--line);margin:13px 0}
+#rules .rules-facts,#rules .rules-fees{margin:0}
+#rules .rules-facts>div,#rules .rules-fees>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+#rules .rules-facts>div:last-child,#rules .rules-fees>div:last-child{border-bottom:0}
+#rules .rules-facts dt,#rules .rules-fees dt{color:var(--text);min-width:0}
+#rules .rules-facts dd,#rules .rules-fees dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#rules .rules-fees .fee-start{margin-top:6px}
+#rules .fee-kind{display:inline-block;width:4.1em;font-size:13px;color:var(--muted)}
+#rules .rules-muted{font-size:13px;color:var(--muted)}
+#rules .rules-fee-note{padding-top:8px;margin:4px 0 0!important}
+#rules .rules-list{margin:0;padding:0 0 0 1.55em;list-style:decimal outside}
+#rules .rules-list li{padding-left:3px;margin:0 0 8px;line-height:1.7}
+#rules .rules-list li:last-child{margin-bottom:0}
+#rules .rules-list li::marker{font-weight:650;color:var(--accent)}
+#rules .rules-filename{overflow-wrap:anywhere}
+#rules .rules-warning{background:var(--surface);border-left:3px solid var(--accent)}
+#rules .rules-warning p{margin-bottom:10px}
+#rules .rules-contact{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:baseline}
+#rules .rules-contact h3{margin:0;flex:none}
+#rules .rules-addresses{display:flex;flex-wrap:wrap;gap:5px 20px;min-width:0}
+#rules .rules-addresses a{overflow-wrap:anywhere;color:var(--accent);text-underline-offset:3px}
+@media(max-width:700px){#rules .rules-overview,#rules .rules-details{grid-template-columns:minmax(0,1fr)}#rules .rules-card{padding:15px}#rules .rules-layout{gap:10px}#rules .rules-overview,#rules .rules-details{gap:10px}#rules .rules-contact{display:block}#rules .rules-contact h3{margin-bottom:8px}#rules .rules-addresses{display:grid;gap:5px}}
+@media(max-width:350px){#rules .fee-kind{width:auto;min-width:3.1em}#rules .rules-facts>div,#rules .rules-fees>div{column-gap:5px}}
+
+.call-card .call-locked{opacity:.6;cursor:not-allowed;background:var(--bg);color:var(--muted);border:1px solid var(--line);box-shadow:none}
+.submit-fields input:disabled,.upload-group input:disabled,.upload-consent input:disabled{opacity:.55;cursor:not-allowed}
+
+.call-content .call-language{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;font-size:13px;margin:8px 0;color:var(--muted)}
+.call-language strong{font-size:14px;color:var(--text)}
+.submit-language{padding:10px 12px;border-radius:9px;background:var(--soft);color:var(--text);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.submit-language.intl-language{border-left:3px solid #7187a6}
+
+.call-content .call-special-note{font-size:13px;color:var(--muted);margin:7px 0}
+.call-form-link{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#t_native_card[hidden],#t_external_card[hidden]{display:none!important}
+#t_upload_preview[data-external="true"] #t_native_download{display:none}
+#t_upload_preview[data-external="true"] #t_manuscript_details{margin-top:0;padding-top:0;border-top:0}
+#t_upload_preview[data-external="true"] .submit-fields>div:not(:first-child):not(#t_language){display:none}
+.special-form-card p{overflow-wrap:anywhere}
+
+#rules[hidden],#rules54[hidden]{display:none!important}
+#rules54{--guide54-accent:#304b68}
+:root[data-theme="dark"] #rules54{--guide54-accent:#a6c1e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #rules54{--guide54-accent:#a6c1e0}}
+.guide54-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}
+.guide54-head h2{margin:0}.guide54-head p{margin:3px 0;color:var(--muted);font-size:13px}
+.guide54{display:grid;gap:12px;font-size:14px;line-height:1.65}
+.guide54-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.guide54-card{padding:17px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.guide54-card h3{font-size:16px;margin:0 0 8px;color:var(--guide54-accent);line-height:1.4}
+.guide54-card p{margin:0 0 8px}.guide54-card p:last-child{margin-bottom:0}
+.guide54-note{font-size:13px;color:var(--muted)}
+.guide54-separator{height:1px;background:var(--line);margin:12px 0}
+.guide54-facts{margin:0 0 7px}.guide54-facts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.guide54-facts div:last-child{border-bottom:0}.guide54-facts dd{margin:0;text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
+.guide54-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.guide54-categories div{padding:8px 0;border-bottom:1px solid var(--line)}
+.guide54-categories h4{margin:0 0 5px;font-size:14px;color:var(--guide54-accent)}.guide54-categories p{margin:0}
+.guide54-list{margin:0;padding-left:1.45em}.guide54-list li{margin:0 0 8px;padding-left:3px}.guide54-list li:last-child{margin-bottom:0}
+.guide54-list li::marker{font-weight:650;color:var(--guide54-accent)}
+.guide54-warning{border-left:3px solid var(--guide54-accent)}
+.guide54 a,.special-form-card .english-template{color:var(--accent);text-underline-offset:3px}
+.call-guidelines-link{display:block;margin-top:4px}
+#rules54_heading{scroll-margin-top:25px}
+@media(max-width:700px){.guide54-grid,.guide54-categories{grid-template-columns:minmax(0,1fr)}.guide54-card{padding:15px}.guide54-categories{gap:0}.guide54-facts div{column-gap:10px}}
 </style>
 </head>
 <body>
@@ -496,26 +633,210 @@ body[data-mode="call"] .brand-btn.secondary:hover {
     <div class="section-intro section-intro--call">
       <div class="section-sticker"><img class="section-mascot" src="mascot-writing.webp" width="810" height="900" alt="" loading="lazy" decoding="async"></div>
       <div><h2>下一期，換你說故事<span class="section-en" lang="en">Share Your Story</span></h2>
-        <p class="note">點海報可放大；出刊後的期別會自動移到「探索校園故事」。</p></div>
+        <p class="note">找到感興趣的主題，讓你的故事登上北科青年！點海報可放大。</p></div>
     </div>
     <div class="wall" id="wall"></div>
   </section>
-  <section data-m="call" id="rules">
-    <h2>投稿須知<span class="section-en" lang="en">Submission Guidelines</span></h2>
-    <div class="rules">
-      <p><b>投稿對象</b>　本校在學學生（含五專生、大學生、碩博生）</p>
-      <p><b>投稿字數</b>　文章篇 500–1000 字；漫畫篇 50–100 字（國際生專刊 400–800 字）</p>
-      <p><b>投稿費用</b>　文章篇：文字一字 1 元、圖片一張 90 元；漫畫篇：插畫 500 元、四格漫畫 800 元、八格（以上）1100 元。國際生專刊稿費另依當期徵稿資訊為準。</p>
-      <p><b>投稿辦法</b></p>
-      <ul>
-        <li>來稿請提供 word 檔，檔名註明：主題_系級_姓名_題目（文章務必自訂題目）。</li>
-        <li>如圖片確認無版權問題，亦歡迎提供（請提供清晰、具足夠解析度之圖片）。</li>
-        <li>請勿抄襲、一稿兩投或多投；稿費以審稿後計算。</li>
-        <li>徵選上之作品版權歸北科大所有。</li>
-      </ul>
-      <p><b>投稿信箱</b>　<a href="mailto:ntut3100@ntut.edu.tw">ntut3100@ntut.edu.tw</a>、<a href="mailto:yurong115@mail.ntut.edu.tw">yurong115@mail.ntut.edu.tw</a></p>
+  <section data-m="call" id="tools">
+    <h2>投稿小幫手<span class="section-en" lang="en">Submission Assistant</span></h2>
+    <p class="note">依期別選擇投稿方式。 / Choose a submission method for your issue.</p>
+    <div class="submit-layout" id="t_upload_preview">
+      <div class="submit-card">
+        <div id="t_native_download">
+        <span class="submit-step">01 · Download</span>
+        <h3>下載 Word 範本</h3>
+        <div class="submit-templates">
+          <a href="template-article.docx" download="template-article.docx">文章範本 / Article (.docx)</a>
+          <a href="template-comic.docx" download="template-comic.docx">漫畫範本 / Comic (.docx)</a>
+        </div>
+        </div>
+        <div class="submit-rule" id="t_manuscript_details">
+          <span class="submit-step">02 · Manuscript details</span>
+          <h3>填寫投稿資訊</h3>
+          <div class="submit-fields">
+            <div class="full"><label for="t_issue">投稿期別 / Issue</label><select id="t_issue"></select></div>
+            <div class="full submit-language" id="t_language" role="status" aria-live="polite">請先選擇徵稿期別 / Select an open issue.</div>
+            <div class="full"><label for="t_theme">投稿主題 / Theme</label><select id="t_theme"></select></div>
+            <div><label for="t_dept">系級 / Department &amp; Year</label><input id="t_dept" maxlength="60" placeholder="例：電子三" autocomplete="off"></div>
+            <div><label for="t_name">姓名 / Name</label><input id="t_name" maxlength="60" placeholder="例：王小明" autocomplete="name"></div>
+            <div class="full"><label for="t_title">稿件題目 / Title</label><input id="t_title" maxlength="100" placeholder="例：我在北科的第一年" autocomplete="off"></div>
+            <div class="full"><label for="t_email">電子郵件 / Email</label><input id="t_email" type="email" maxlength="120" placeholder="例：student@example.com" autocomplete="off"></div>
+            <div class="full"><label for="t_phone">聯絡電話 / Phone</label><input id="t_phone" type="tel" maxlength="30" placeholder="請填寫可聯繫的電話" autocomplete="off"></div>
+          </div>
+        </div>
+      </div>
+      <div class="submit-card" id="t_native_card">
+        <span class="submit-step">03 · Review &amp; send</span>
+        <h3>確認稿件與寄送 / Review &amp; send</h3>
+        <div class="note" style="margin:0">建議檔名 / Suggested filename</div>
+        <div class="submit-file" id="t_file" aria-live="polite">請先填寫投稿資訊</div>
+        <p id="t_img" class="submit-hint"></p>
+        <p class="submit-hint">請先完成 Word 稿件並依建議檔名儲存。開啟信件後自行附上 Word 與原始圖片，再確認寄出。 / Attach your Word document and original images manually before sending.</p>
+        <button class="btn secondary" id="t_copy" type="button" disabled>複製檔名 / Copy filename</button>
+        <div class="upload-consent">
+          <label><input type="checkbox" id="t_consent"><span>我已閱讀並同意投稿須知，確認作品符合投稿資格及當期徵稿規範，未使用 AI 人工智慧生成文章、圖像等。<br><small lang="en">I agree to the submission guidelines and confirm eligibility, compliance with the current submission guidelines, and that my work is not AI-generated.</small></span></label>
+          <button id="t_rules_link" class="upload-link" type="button">查看完整投稿須知 / Guidelines</button>
+        </div>
+        <p class="submit-hint" id="t_upload_status" role="status"></p>
+        <div class="submit-actions">
+          <button type="button" id="t_review" class="btn">確認投稿資料 / Review submission</button>
+        </div>
+        <div id="t_review_panel" class="upload-review" hidden>
+          <h3 tabindex="-1" id="t_review_heading">確認投稿內容 / Review</h3>
+          <dl id="t_review_summary"></dl>
+          <p class="submit-hint">本頁僅產生信件，請自行加入附件並寄出。 / This page prepares your email; attach files and send it yourself.</p>
+          <div class="upload-review-actions">
+            <button class="btn secondary" id="t_back" type="button">返回修改 / Edit</button>
+            <a class="btn off" id="t_mail" aria-disabled="true" tabindex="-1">開啟信件投稿 / Compose email</a>
+          </div>
+        </div>
+        <p id="t_hint" class="submit-hint" role="status"></p>
+      </div>
+      <div class="submit-card special-form-card" id="t_external_card" hidden>
+        <h3>第 54 期國際生專刊投稿表單</h3>
+        <p lang="en">Submit your work through the online form during the submission period.</p>
+        <div class="submit-actions"><a id="t_external_link" class="btn off call-form-link" aria-disabled="true" tabindex="-1">前往投稿表單 / Open submission form</a></div>
+        <div class="guide54-separator"></div>
+        <h4 lang="en">Word Template &amp; Email Submission</h4>
+        <p class="submit-hint" lang="en">If the form cannot be submitted successfully, use the Word template and follow the email submission instructions.</p>
+        <div class="submit-templates"><a class="english-template" href="https://docs.google.com/document/d/1O4pjqnLPE-mzhqs-E5W6iMUQSpmFLLXC/edit?usp=sharing&amp;ouid=115339734585381212755&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Download English Word Template</a><button id="t_rules54_link" type="button" class="upload-link">Manuscript Requirements &amp; Email Submission</button></div>
+      </div>
     </div>
   </section>
+  <section data-m="call" id="rules">
+    <h2 id="rules_heading" tabindex="-1">投稿須知<span class="section-en" lang="en">Submission Guidelines</span></h2>
+    <div class="rules rules-layout">
+      <div class="rules-overview">
+        <div class="rules-card">
+          <h3>投稿對象 <small lang="en">Eligibility</small></h3>
+          <p>本校在學學生（含五專生、大學生、碩博生），以個人投稿為原則。</p>
+          <div class="rules-card-divider"></div>
+          <h3>投稿建議 <small lang="en">Submission guidance</small></h3>
+          <p>一般刊期以中文編輯及出版為主，如欲以其他語言投稿，建議事先與編輯小組聯繫。歡迎國際生優先投稿國際生專刊。</p>
+          <div class="rules-card-divider"></div>
+          <h3>投稿字數 <small lang="en">Word count</small></h3>
+          <dl class="rules-facts">
+            <div><dt>文章篇</dt><dd>500–1000 字</dd></div>
+            <div><dt>漫畫篇</dt><dd>50–100 字</dd></div>
+          </dl>
+          <p class="rules-muted rules-fee-note">國際生專刊僅限本校在學國際生投稿，相關徵稿規範以當期國際生專刊公告為準。</p>
+        </div>
+        <div class="rules-card">
+          <h3>稿費 <small lang="en">Payment</small></h3>
+          <p class="rules-muted">入選作品依下列標準核發稿費：</p>
+          <dl class="rules-fees">
+            <div><dt><span class="fee-kind">文章篇</span> 文字</dt><dd>1 元／字</dd></div>
+            <div><dt><span class="fee-kind" aria-hidden="true"></span> 圖片</dt><dd>90 元／張</dd></div>
+            <div class="fee-start"><dt><span class="fee-kind">漫畫篇</span> 插畫</dt><dd>500 元</dd></div>
+            <div><dt><span class="fee-kind" aria-hidden="true"></span> 四格漫畫</dt><dd>800 元</dd></div>
+            <div><dt><span class="fee-kind" aria-hidden="true"></span> 八格以上</dt><dd>1,100 元</dd></div>
+          </dl>
+          <p class="rules-muted rules-fee-note">國際生專刊稿費另依當期徵稿資訊為準。</p>
+        </div>
+      </div>
+      <div class="rules-details">
+        <div class="rules-card">
+          <h3>投稿辦法 <small lang="en">How to submit</small></h3>
+          <ol class="rules-list">
+            <li>請使用上方「投稿小幫手」提供的 Word 範本填寫，可減少編輯小組彙整格式的時間。</li>
+            <li>來稿請提供 Word 檔，檔名註明：<span class="rules-filename">主題_系級_姓名_題目</span>（文章務必自訂題目）。</li>
+            <li>如圖片確認無版權問題，亦歡迎提供（請提供清晰、具足夠解析度之圖片）。</li>
+            <li>請勿一稿兩投或多投，<strong>亦不得抄襲或使用AI人工智慧生成文章、圖像等。</strong></li>
+            <li>徵選上之作品版權歸北科大所有，北科大可予重製再利用，作者不得異議。</li>
+          </ol>
+        </div>
+        <div class="rules-card rules-warning">
+          <h3>取消投稿資格 <small lang="en">Disqualification</small></h3>
+          <p>投稿作品如有下列情事之一者，館方將取消其投稿資格，並追回稿費：</p>
+          <ol class="rules-list">
+            <li>抄襲他人作品，或冒名頂替參選者。其侵犯著作權部份自行負責。</li>
+            <li>作品曾公開發表（含網路、校園文學獎及刊物）。</li>
+            <li>作品曾參選並獲獎者。</li>
+            <li>不符參加資格者（例如：校友、校外人士）。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="rules-card rules-contact">
+        <h3>投稿信箱</h3>
+        <div class="rules-addresses"><a href="mailto:ntut3100@ntut.edu.tw">ntut3100@ntut.edu.tw</a><a href="mailto:yurong115@mail.ntut.edu.tw">yurong115@mail.ntut.edu.tw</a></div>
+      </div>
+    </div>
+  </section>
+  <section data-m="call" id="rules54" lang="en" hidden>
+    <div class="guide54-head">
+      <div><h2 id="rules54_heading" tabindex="-1">Submission Guidelines</h2><p>International Edition · Taipei Tech Youth Issue No. 54</p></div>
+      <button class="upload-link" id="rules54_back" type="button">General guidelines</button>
+    </div>
+    <div class="guide54">
+      <div class="guide54-grid">
+        <div class="guide54-card">
+          <h3>Eligibility</h3>
+          <p>Open exclusively to currently enrolled international students at National Taipei University of Technology (Taipei Tech). Individual submissions are the general principle.</p>
+          <div class="guide54-separator"></div>
+          <h3>Submission Period</h3>
+          <p id="rules54_period">February 22, 2027 – May 31, 2027</p>
+          <div class="guide54-separator"></div>
+          <h3>Length Requirements</h3>
+          <dl class="guide54-facts">
+            <div><dt>Articles</dt><dd>400–800 words</dd></div>
+            <div><dt>Comics</dt><dd>50–100-word description</dd></div>
+          </dl>
+          <p class="guide54-note">Comics require an original title and an editable Word document containing the title and description.</p>
+        </div>
+        <div class="guide54-card">
+          <h3>Pay Rate</h3>
+          <p class="guide54-note">Based on final published content of selected works.</p>
+          <dl class="guide54-facts">
+            <div><dt>Article text</dt><dd>NT$1.2 / word</dd></div>
+            <div><dt>Article images</dt><dd>NT$90 / image</dd></div>
+            <div><dt>Single-panel comic or illustration</dt><dd>NT$500</dd></div>
+            <div><dt>Four-panel comic</dt><dd>NT$800</dd></div>
+            <div><dt>Eight-panel comic or longer</dt><dd>NT$1,100</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="guide54-card">
+        <h3>Submission Categories</h3>
+        <div class="guide54-categories">
+          <div><h4>My Taipei Tech Journey</h4><p>Memorable moments, challenges, personal growth, and experiences that have shaped your studies at Taipei Tech.</p></div>
+          <div><h4>Campus Life</h4><p>Courses, clubs, campus activities, competitions, internships, friendships, and other memorable experiences.</p></div>
+          <div><h4>Cultural Exchange</h4><p>Discovering Taiwanese culture, interacting with local students, sharing your home culture, and navigating cultural differences.</p></div>
+          <div><h4>Comics</h4><p>Single-panel, four-panel and longer comics, as well as illustrations, are welcome.</p></div>
+        </div>
+      </div>
+      <div class="guide54-grid">
+        <div class="guide54-card">
+          <h3 id="rules54_manuscript" tabindex="-1" style="scroll-margin-top:25px">Manuscript Requirements</h3>
+          <ol class="guide54-list">
+            <li><strong>File naming:</strong> Category_Department &amp; Year_Name_Title. Every submission must include an original title provided by the author.</li>
+            <li><strong>File format:</strong> Editable Microsoft Word (.docx).</li>
+            <li><strong>Formatting:</strong> Times New Roman, 16 pt for the title and 12 pt for the text. Use clear paragraphs.</li>
+            <li><strong>Originality:</strong> Submit original work only. No simultaneous or multiple submissions. <strong>Plagiarism and the use of AI-generated text, images, or other content are prohibited.</strong></li>
+            <li><strong>Copyright:</strong> Copyright of selected works shall be transferred to Taipei Tech, which may reproduce and reuse them. The author shall raise no objection.</li>
+            <li><strong>Images:</strong> Use images only when they do not infringe third-party copyrights. If included in the Word document, also submit the original image files separately, at a resolution of at least 300 dpi.</li>
+          </ol>
+          <div class="guide54-separator"></div>
+          <h3>Email Submission</h3>
+          <p>If you cannot submit the online form, email your completed Word document and original image files (if any) during the submission period to <a href="mailto:ntut3100@ntut.edu.tw">ntut3100@ntut.edu.tw</a>.</p>
+          <p class="guide54-note">If the mailbox is full: <a href="mailto:yurong115@mail.ntut.edu.tw">yurong115@mail.ntut.edu.tw</a>. Please avoid duplicate submissions.</p>
+        </div>
+        <div class="guide54-card guide54-warning">
+          <h3>Disqualification</h3>
+          <p>A submission will be disqualified and any payment already made will be recovered if any of the following apply:</p>
+          <ol class="guide54-list">
+            <li><strong>Plagiarism or impersonation:</strong> The work is plagiarized or submitted under another person's name. The submitter is responsible for any copyright infringement.</li>
+            <li><strong>Previously published:</strong> The work has been published or made publicly available, including online, campus literary awards or other publications.</li>
+            <li><strong>Previously awarded:</strong> The work has been entered in a competition and received an award.</li>
+            <li><strong>Ineligible submitter:</strong> The submitter does not meet the eligibility requirements.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="guide54-card">
+        <p class="guide54-note"><a href="https://lib.ntut.edu.tw/ct.asp?xItem=10222&amp;ctNode=1364&amp;mp=100" target="_blank" rel="noopener noreferrer">Official call for submissions — Issue No. 54</a></p>
+      </div>
+    </div>
+  </section>
+
   <section data-m="read" id="articles">
     <div class="section-intro section-intro--read">
       <div><h2>探索校園故事<span class="section-en" lang="en">Explore Campus Stories</span></h2>
@@ -581,6 +902,22 @@ var ISSUES=DATA.issues,ART=DATA.articles,CATS=DATA.cats,RES=DATA.results,FB=DATA
 // 45–50 保留歷史已驗證路徑；51 起所有期別皆以出刊日 + 標準本地 PDF 存在為上架條件。
 var pdfReady=Object.create(null),pdfChecks=Object.create(null);
 function isInternational(i){return !!i&&/國際生專刊|international\s*(?:student\s*)?edition/i.test(String(i.t||""))}
+var guidelineSelection=null;
+function displayGuidelines(international,scroll){
+  $("rules").hidden=international;$("rules54").hidden=!international;
+  if(international){var i=find(54);if(i&&i.s&&i.e){try{var f=new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"});$("rules54_period").textContent=f.format(new Date(i.s+"T00:00:00Z"))+" – "+f.format(new Date(i.e+"T00:00:00Z"))}catch(e){}}}
+  if(scroll){var target=$(international?"rules54_heading":"rules_heading");target.focus();target.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function specialSubmissionForm(i){return i&&Number(i.n)===54?"https://docs.google.com/forms/d/e/1FAIpQLSdE4zYt6awPmUZK5iaAKqZRYFvB3D-kqUhmLg3LPRJVutkR1g/viewform?usp=dialog":""}
+function configureSpecialLink(link,i){
+  var url=specialSubmissionForm(i),active=!!url&&canSubmit(i);
+  link.removeAttribute("href");link.setAttribute("aria-disabled",String(!active));link.tabIndex=active?0:-1;
+  link.classList.toggle("off",!active);
+  if(active){link.href=url;link.target="_blank";link.rel="noopener noreferrer"}
+  link.onclick=function(e){var current=find(i.n);if(!canSubmit(current)||!specialSubmissionForm(current)){e.preventDefault();draw()}}
+}
+function submissionLanguage(i){return !i?"":isInternational(i)?"歡迎國際生投稿 / International students welcome":"以中文編輯及出版為主 / Primarily Chinese"}
+function submissionLanguageNotice(i){return !i?"請先選擇徵稿期別 / Select an open issue.":isInternational(i)?"歡迎本校在學國際生分享校園生活、學習經驗與跨文化交流故事。相關徵稿規範以當期公告為準。 / Share your campus life, learning experiences and cultural exchanges. Refer to the current call for details.":"本期以中文編輯及出版為主。如欲以其他語言投稿，建議事先與編輯小組聯繫。 / This issue is primarily edited and published in Chinese. Please contact the editorial team in advance for submissions in other languages."}
 function isRead(i){return !!i&&!!i.p&&i.p<=todayStr()&&(knownArchive(i.n)||pdfReady[i.n]===true)}
 function latestPublished(){return RD().reduce(function(max,i){return Math.max(max,i.n)},0)}
 function isPreview(i){if(!i||!i.p||isRead(i))return false;var latest=latestPublished();return i.p<=todayStr()||i.n===latest+1}
@@ -642,13 +979,20 @@ function readHash(){
   else if(location.hash==="#read"){mode="read";cur=0;manualIssue=true}
   else{mode="read";manualIssue=false;cur=latestPublished()}
 }
+initTools();
+initSubmissionAssistant();
+var lastCallDate=todayStr();
+function refreshCallDate(){var now=todayStr();if(now!==lastCallDate){lastCallDate=now;draw()}}
+window.setInterval(refreshCallDate,15000);
+document.addEventListener("visibilitychange",refreshCallDate);
 readHash();
+if(!location.hash)mode="call";
 window.addEventListener("hashchange",function(){bcat="";bq="";$("bq").value="";shown=20;readHash();draw()});
 function show(src){var lb=$("lb");lb.firstChild.src=src;lb.style.display="flex"}
 $("lb").onclick=function(){this.style.display="none"};
 function go(m){mode=m;draw();try{history.replaceState(null,"",m==="call"?"#call":manualIssue?(cur?"#issue-"+cur:"#read"):location.pathname+location.search)}catch(e){}}
 function setIssue(n){columnOpen=Object.create(null);cur=n;manualIssue=true;sharedArticle=null;sharedScrolled=false;bcat="";bq="";$("bq").value="";shown=20;draw();try{history.replaceState(null,"",n?"#issue-"+n:"#read")}catch(e){}}
-function draw(){document.body.dataset.mode=mode;drawNav();if(mode==="call"){drawWall()}else{drawFilters();drawInfo();drawList();drawTop();drawVoice()}}
+function draw(){document.body.dataset.mode=mode;drawNav();if(mode==="call"){drawWall();drawTools()}else{drawFilters();drawInfo();drawList();drawTop();drawVoice()}}
 // The issue selector controls articles, results and feedback together. In All Issues,
  // each section shows the latest published issue for which actual data exists.
 function issueKeys(list){return Array.from(new Set(list.map(function(x){return Number(x.n)}).filter(function(n){return Number.isInteger(n)&&n>0&&isRead(find(n))}))).sort(function(a,b){return b-a})}
@@ -669,12 +1013,120 @@ function drawVoice(){
 function feedbackOf(n){return FB.filter(function(f){return Number(f.n)===n}).sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))})}
 function renderFeedback(root,list,limit){list.slice(0,limit).forEach(function(f){var c=el("div","fb");c.appendChild(el("p",null,f.text));c.appendChild(el("span","note","第 "+f.n+" 期"+(f.date?"・"+f.date:"")));root.appendChild(c)})}
 function drawNav(){var n=$("nav");n.textContent="";[["call","📝 徵稿"],["read","📖 閱讀分享"]].forEach(function(x){var b=el("button","tab"+(mode===x[0]?" on":""),x[1]);b.onclick=function(){go(x[0])};n.appendChild(b)})}
-function drawWall(){var w=$("wall");w.textContent="";var live=ISSUES.filter(isCall);
-  if(!live.length)w.appendChild(el("p","note","目前沒有徵稿中的期別，下一期公告後會顯示在這裡。"));
-  live.forEach(function(i){var c=el("button","icard"),src=imgOf(i);if(src){var im=new Image();im.loading="lazy";im.decoding="async";im.src=src;im.alt="北科青年第 "+i.n+" 期徵稿海報";c.appendChild(im)}
-    c.appendChild(el("b",null,"第 "+i.n+" 期"));c.appendChild(el("span","st",status(i)));
-    c.appendChild(el("span","tt",(i.t?i.t+"：":"")+i.th.slice(0,3).join("、")));c.appendChild(el("span","tt","徵稿："+roc(i.s)+"～"+roc(i.e)));c.appendChild(el("span","tt","出刊："+pdisp(i)));
-    c.onclick=function(){if(src)show(src)};w.appendChild(c)})}
+
+var futureOpen=false,toolKey="";
+function callDays(date){return Math.round((Date.parse(date+"T00:00:00Z")-Date.parse(todayStr()+"T00:00:00Z"))/86400000)}
+function eligibleCalls(){return ISSUES.filter(isCall).sort(function(a,b){return a.n-b.n})}
+function validCallDate(d){return typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+"T00:00:00Z"))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d}
+function canSubmit(i){var d=todayStr();return !!i&&validCallDate(i.s)&&validCallDate(i.e)&&i.s<=i.e&&i.s<=d&&d<=i.e&&!isRead(i)}
+function activeCalls(){return eligibleCalls().filter(canSubmit)}
+var lastUploadIssue="";
+function resetIssueAttachments(){$("t_consent").checked=false;}
+
+function prepIssue(i){if(!canSubmit(i))return;drawTools();$("t_issue").value=String(i.n);if($("t_issue").value!==String(i.n))return;fillThemes();updateTools();$("tools").scrollIntoView({behavior:"smooth",block:"start"});try{$("t_issue").focus({preventScroll:true})}catch(e){}}
+function callCard(i){
+  var active=canSubmit(i),card=el("article","call-card"+(active?" is-active":"")+(isInternational(i)?" is-intl":"")),src=imgOf(i);
+  if(src){var poster=el("button","call-poster"),im=new Image();poster.type="button";im.loading="lazy";im.decoding="async";im.src=src;im.alt="第 "+i.n+" 期徵稿海報";poster.appendChild(im);poster.appendChild(el("small",null,"放大海報 / Enlarge"));poster.onclick=function(){show(src)};card.appendChild(poster)}
+  else card.style.gridTemplateColumns="minmax(0,1fr)";
+  var content=el("div","call-content"),state=el("div","call-state"),d=callDays(active?i.e:i.s);
+  state.appendChild(el("strong",null,active?"徵稿中 / Open":"即將徵稿 / Upcoming"));
+  if(Number.isFinite(d))state.appendChild(el("span",null,active?(d===0?"今日截止 / Closes today":"剩 "+d+" 天 / "+d+" days left"):(d===0?"今日開始":"距開放 "+d+" 天")));
+  content.appendChild(state);content.appendChild(el("h3",null,"第 "+i.n+" 期"+(i.t?"・"+i.t:"")+" / Issue "+i.n));
+  var dates=el("div","call-dates");
+  [["徵稿期間 / Submission",roc(i.s)+" – "+roc(i.e)],["出刊 / Publication",pdisp(i)]].forEach(function(x){var part=el("div");part.appendChild(el("small",null,x[0]));part.appendChild(el("b",null,x[1]));dates.appendChild(part)});
+  content.appendChild(dates);
+  var lang=el("p","call-language");lang.appendChild(el("span",null,"投稿建議 / Submission guidance"));lang.appendChild(el("strong",null,submissionLanguage(i)));content.appendChild(lang);
+  if(i.th.length){var tags=el("div","call-themes");i.th.forEach(function(t){tags.appendChild(el("span","call-theme",t))});content.appendChild(tags)}
+  var hasForm=!!specialSubmissionForm(i),button;
+  if(hasForm){content.appendChild(el("p","call-special-note",active?"本期使用專用 Google 表單收件。 / Submit using the dedicated form.":"徵稿開放後，請使用本期專用表單。 / Dedicated form opens during the call."))}
+  if(active&&hasForm){button=bilingual("a","btn call-form-link","前往投稿表單","Open submission form");configureSpecialLink(button,i)}
+  else{button=bilingual("button","btn"+(active?"":" call-locked"),active?"立即投稿":"尚未開放投稿",active?"Submit now":"Not open");button.type="button";button.disabled=!active;if(active)button.onclick=function(){prepIssue(i)}}
+  content.appendChild(button);
+  if(hasForm){var guidelines=el("button","upload-link call-guidelines-link","Submission Guidelines");guidelines.type="button";guidelines.onclick=function(){displayGuidelines(true,true)};content.appendChild(guidelines)}
+  card.appendChild(content);return card;
+}
+function drawWall(){
+  var w=$("wall");w.textContent="";var list=eligibleCalls(),active=list.filter(canSubmit),upcoming=list.filter(function(i){return !canSubmit(i)});
+  if(active.length)active.forEach(function(i){w.appendChild(callCard(i))});
+  else if(upcoming.length){w.appendChild(callCard(upcoming.shift()))}
+  else w.appendChild(el("p","note","目前沒有開放徵稿的期別，請留意後續公告。 / No open calls at the moment."));
+  if(upcoming.length){var details=el("details","call-future");details.open=futureOpen;details.appendChild(el("summary",null,"未來徵稿期別 / Upcoming issues ("+upcoming.length+")"));var items=el("div","call-future-list");upcoming.forEach(function(i){items.appendChild(callCard(i))});details.appendChild(items);details.ontoggle=function(){futureOpen=details.open};w.appendChild(details)}
+}
+function curTool(){return activeCalls().find(function(i){return String(i.n)===$("t_issue").value})}
+function fillThemes(){var t=$("t_theme"),old=t.value,i=curTool();t.textContent="";var choices=i?i.th:[];choices.forEach(function(theme){var o=el("option",null,theme);o.value=theme;t.appendChild(o)});if(choices.indexOf(old)>=0)t.value=old;t.disabled=!choices.length}
+function drawTools(){
+  var list=activeCalls(),key=JSON.stringify(list.map(function(i){return [i.n,i.th,status(i)]}));if(toolKey===key){updateTools();return}toolKey=key;
+  var field=$("t_issue"),old=field.value;field.textContent="";field.disabled=!list.length;
+  if(!list.length){var none=el("option",null,"目前無徵稿期別 / No available issue");none.value="";field.appendChild(none)}
+  else{list.forEach(function(i){var op=el("option",null,"第 "+i.n+" 期 / Issue "+i.n+" · "+status(i));op.value=String(i.n);field.appendChild(op)});var pick=list.find(function(i){return String(i.n)===old})||list.find(function(i){return status(i)==="徵稿中"})||list[0];field.value=String(pick.n)}
+  fillThemes();updateTools()
+}
+function cleanFilename(x){return String(x||"").trim().replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g,"-").replace(/[. ]+$/g,"")}
+function updateTools(){
+  var i=curTool(),th=cleanFilename($("t_theme").value),dp=cleanFilename($("t_dept").value),nm=cleanFilename($("t_name").value),ti=cleanFilename($("t_title").value);
+  var ok=!!(i&&th&&dp&&nm&&ti),active=canSubmit(i),external=!!specialSubmissionForm(i),send=ok&&active&&!external&&!submissionValidation(),fn=[th,dp,nm,ti].join("_")+".docx",intl=isInternational(i);
+  var nextIssue=i?String(i.n):"";if(lastUploadIssue&&nextIssue!==lastUploadIssue){resetIssueAttachments();send=false}lastUploadIssue=nextIssue;
+  if(guidelineSelection!==nextIssue){guidelineSelection=nextIssue;displayGuidelines(external,false)}
+  $("t_upload_preview").dataset.external=String(external);$("t_native_card").hidden=external;$("t_external_card").hidden=!external;
+  if(external)configureSpecialLink($("t_external_link"),i);
+  else{$("t_external_link").removeAttribute("href");$("t_external_link").setAttribute("aria-disabled","true");$("t_external_link").tabIndex=-1}
+  $("t_language").textContent=submissionLanguageNotice(i);$("t_language").classList.toggle("intl-language",intl);
+  $("t_file").textContent=ok?fn:"請先填寫投稿資訊 / Complete manuscript details";
+  $("t_img").textContent=ok?"圖片另附 JPG，檔名例 / Image filename: "+[th,dp,nm,"圖1"].join("_")+".jpg":"";
+  $("t_copy").disabled=!ok;var mail=$("t_mail");mail.classList.toggle("off",!send);mail.setAttribute("aria-disabled",String(!send));mail.tabIndex=send?0:-1;
+  if(send){var subject=intl?"[Taipei Tech Youth Issue "+i.n+" Submission] "+th+"_"+ti:"【北科青年第 "+i.n+" 期投稿】"+th+"_"+ti;
+    var body=intl?"Dear Editorial Team,\n\nI would like to submit an article or artwork to Taipei Tech Youth Issue "+i.n+".\n\nTheme: "+th+"\nTitle: "+ti+"\nAuthor: "+dp+" "+nm+"\nContact phone:\n\nPlease find my manuscript attached: "+fn+"\n\nThank you!":"您好，\n\n我想投稿《北科青年》第 "+i.n+" 期。\n\n主題："+th+"\n題目："+ti+"\n作者："+dp+" "+nm+"\n聯絡電話：\n\n稿件請見附件（已依投稿範本填寫的 Word 檔，檔名："+fn+"）。\n圖片若有，請另附 JPG 檔，並確認無版權問題。\n\n謝謝！";
+    body=body.replace(intl?"Contact phone:":"聯絡電話：",(intl?"Contact phone: ":"聯絡電話：")+$("t_phone").value.trim()+"\nEmail: "+$("t_email").value.trim());
+    mail.href="mailto:ntut3100@ntut.edu.tw?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)
+  }else mail.removeAttribute("href");
+  $("t_hint").textContent=!i?"目前無可準備的期別。 / No available issue.":!active?"尚未開放徵稿，可先準備檔案，開放後再寄出。 / Prepare now and submit once the call opens.":!ok?"請填完投稿資訊，以產生檔名及信件。 / Complete all fields.":"請確認檔名、附件與聯絡資料，再自行寄出信件。 / Review before sending.";
+  updateEmailAssistant();
+}
+
+function submissionValidation(){
+  var i=curTool();
+  if(!canSubmit(i))return "本期尚未開放徵稿 / This call is not open.";
+  if(specialSubmissionForm(i))return "本期請使用專用投稿表單 / Use the dedicated submission form.";
+  if(!["t_theme","t_dept","t_name","t_title"].every(function(id){return cleanFilename($(id).value)}))return "請填寫完整投稿資訊 / Complete manuscript details.";
+  if(!$("t_email").value.trim()||!$("t_email").validity.valid)return "請輸入有效的電子郵件 / Enter a valid email.";
+  if(!$("t_phone").value.trim()||$("t_phone").value.replace(/[^0-9]/g,"").length<6)return "請輸入聯絡電話 / Enter a contact phone number.";
+  if(!$("t_consent").checked)return "請先閱讀並同意投稿須知 / Accept the submission guidelines.";
+  return "";
+}
+function updateEmailAssistant(){
+  var i=curTool(),active=canSubmit(i)&&!specialSubmissionForm(i);
+  ["t_dept","t_name","t_title","t_email","t_phone","t_consent","t_review"].forEach(function(id){$(id).disabled=!active});
+  $("t_review_panel").hidden=true;
+  $("t_upload_status").dataset.error="false";
+  $("t_upload_status").textContent=active?"請填寫投稿資料以準備 Email。 / Complete your details to prepare an email.":"目前無開放徵稿期別，請於徵稿期間投稿。 / No open calls. Please return during the submission period.";
+}
+function showUploadError(message){$("t_upload_status").dataset.error="true";$("t_upload_status").textContent=message}
+function reviewSubmission(){
+  var error=submissionValidation();if(error){showUploadError(error);return false}
+  var i=curTool(),summary=$("t_review_summary");summary.textContent="";
+  [["期別 / Issue",String(i.n)],["主題 / Theme",$("t_theme").value],["作者 / Author",$("t_dept").value+" "+$("t_name").value],["題目 / Title",$("t_title").value],["Email",$("t_email").value],["電話 / Phone",$("t_phone").value],["建議檔名",$("t_file").textContent]].forEach(function(row){summary.appendChild(el("dt",null,row[0]));summary.appendChild(el("dd",null,row[1]))});
+  $("t_upload_status").textContent="";$("t_review_panel").hidden=false;$("t_review_heading").focus();return true
+}
+function initSubmissionAssistant(){
+  ["t_email","t_phone"].forEach(function(id){$(id).addEventListener("input",updateTools)});
+  $("t_consent").addEventListener("change",updateTools);
+  $("t_rules_link").onclick=function(){displayGuidelines(!!specialSubmissionForm(curTool()),true)};
+  $("rules54_back").onclick=function(){displayGuidelines(false,true)};
+  $("t_rules54_link").onclick=function(){displayGuidelines(true,false);var target=$("rules54_manuscript");target.focus({preventScroll:true});target.scrollIntoView({behavior:"smooth",block:"start"})};
+  $("t_review").onclick=reviewSubmission;
+  $("t_back").onclick=function(){$("t_review_panel").hidden=true;$("t_review").focus()};
+  $("t_mail").onclick=function(e){var error=submissionValidation();if(error||$("t_review_panel").hidden){e.preventDefault();if(error)showUploadError(error)}};
+}
+
+function initTools(){
+  ["t_dept","t_name","t_title","t_theme"].forEach(function(id){$(id).addEventListener("input",updateTools);$(id).addEventListener("change",updateTools)});
+  $("t_issue").addEventListener("change",function(){fillThemes();updateTools()});
+  $("t_copy").onclick=async function(){if(this.disabled)return;var value=$("t_file").textContent;
+    try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(value);$("t_hint").textContent="已複製檔名 / Filename copied."}
+    catch(e){var range=document.createRange();range.selectNodeContents($("t_file"));var selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$("t_hint").textContent="請手動複製選取的檔名 / Copy the selected filename."}
+  };
+}
+
 function tagsOf(a){return a.cats&&a.cats.length?a.cats:["未分類"]}
 function drawFilters(){
   var t=$("tabs");t.textContent="";
@@ -835,14 +1287,9 @@ $("brand-call").onclick=function(){go("call")};
 var sheetState={issues:"loading",articles:"loading",cats:"loading",results:"loading",feedback:"loading"};
 function sectionStatus(key){var state=sheetState[key];return state==="loading"?"資料載入中 / Loading…":state==="error"?"暫時無法取得最新資料，請重新整理。 / Data temporarily unavailable.":""}
 function statusNote(root,key){var msg=sectionStatus(key);if(msg)root.appendChild(el("p","data-note",msg))}
-var DEMO=/[?&]demo(=|&|$)/.test(location.search);
-if(DEMO){RES=[{n:50,title:"原來，成長不一定要很耀眼",votes:12},{n:50,title:"最嚴格的溫柔",votes:9},{n:50,title:"從一個人的答案，到一群人的可能",votes:7},{n:50,title:"木工廠中的歡笑聲",votes:4},{n:50,title:"德國交換學生的旅程",votes:3},{n:50,title:"彼此",votes:2},{n:49,title:"溫度之外",votes:5},{n:49,title:"借住地球的我們",votes:3}];
-  FB=[{n:50,text:"謝謝作者分享，讀完很有共鳴！\n希望多一些這樣的文章。",date:"2026-12-12"},{n:50,text:"封面故事的照片很好看",date:"2026-12-13"},{n:49,text:"戒菸系列的文章很實用，推薦給朋友了",date:"2026-12-05"}];
-  var bn=el("div","note","範例模式：這裡的票數與讀者回饋都是示範資料，不是真實結果。");bn.style.cssText="text-align:center;background:var(--soft);padding:8px;margin:0;color:var(--text)";document.body.insertBefore(bn,document.body.firstChild)}
-if(DEMO){Object.keys(sheetState).forEach(function(k){sheetState[k]="ok"});}
 draw();
-if(!DEMO&&!SHEET_ID)checkIssuePdfs();
-if(SHEET_ID&&window.fetch&&!DEMO){
+if(!SHEET_ID)checkIssuePdfs();
+if(SHEET_ID&&window.fetch){
   var sheets=[
     ["期別","issues",["期別","出刊日"]],["文章","articles",["期別","標題"]],["分類","cats",["分類"]],
     ["票選結果","results",["期別","標題","票數"]],["讀者回饋","feedback",["期別","回饋"]]
