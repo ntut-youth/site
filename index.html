@@ -516,7 +516,23 @@ body[data-mode="call"] .brand-btn.secondary:hover {
 .upload-review dl{display:grid;grid-template-columns:95px minmax(0,1fr);gap:6px 10px;font-size:13px;margin:7px 0}
 .upload-review dt{color:var(--muted);font-weight:600}.upload-review dd{margin:0;white-space:pre-line}
 .upload-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.upload-review-actions button{flex:1;min-width:120px}
+.upload-review-actions button,.upload-review-actions a{flex:1;min-width:120px;justify-content:center;text-align:center;white-space:normal}
+.upload-review-actions .off{opacity:.48;pointer-events:none}
+.attach-notice{margin:12px 0;padding:14px 15px;border:1px solid #d29935;border-left:5px solid #bb791b;border-radius:10px;background:#fff5d9;color:#593809;line-height:1.6;font-size:14px}
+.attach-notice strong{display:block;font-size:16px;margin-bottom:4px;color:#70450b}
+.attach-notice p{margin:4px 0}.attach-notice small{display:block;font-size:12px;line-height:1.6;margin-top:4px}
+.attach-notice ul{margin:6px 0;padding-left:20px}.attach-notice li{margin:3px 0}
+.attach-check{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:650;cursor:pointer;margin:0;padding:10px 0 0;border-top:1px solid #e2bd72;line-height:1.5}
+.attach-check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#985d12}.attach-check small{font-size:12px;font-weight:400}
+.email-draft{margin:12px 0 0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.email-draft h4{margin:0 0 4px;font-size:15px}.email-draft p{margin:4px 0 10px}
+.email-draft label{display:block;font-size:13px;font-weight:650;margin:9px 0 4px}
+.email-copy-row{display:flex;gap:7px;align-items:stretch;min-width:0}.email-copy-row input,.email-draft textarea{font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0;width:100%;box-sizing:border-box}
+.email-draft textarea{resize:vertical;white-space:pre-wrap;line-height:1.55;min-height:150px}.email-copy-row input{flex:1}.email-copy-row button{flex:none;padding:7px 9px;font-size:12px;white-space:nowrap}
+.email-draft .copy-body{margin-top:7px;width:100%;justify-content:center}
+.mail-open-status{margin:8px 0 0;font-weight:650;font-size:13px;color:var(--accent)}
+@media(prefers-color-scheme:dark){.attach-notice{background:#3d3020;border-color:#be943d;border-left-color:#e6b34b;color:#f8e6b9}.attach-notice strong{color:#ffe1a1}.attach-check{border-color:#8f702e}.attach-check input{accent-color:#e6b34b}}
+@media(max-width:420px){.email-copy-row input{font-size:16px}.email-draft textarea{font-size:16px}.attach-notice{padding:12px}.email-draft{padding:10px}}
 .upload-done{border-color:var(--ok);color:var(--ok)}.upload-done p{margin:4px 0;font-size:13px}
 #t_upload_status[data-error="true"]{color:var(--accent);font-weight:650}
 .rules-warning{border-left:3px solid var(--accent);padding:6px 12px;margin:14px 0;background:var(--bg);border-radius:0 8px 8px 0}
@@ -671,11 +687,22 @@ body[data-mode="call"] .brand-btn.secondary:hover {
         <div class="note" style="margin:0">建議檔名 / Suggested filename</div>
         <div class="submit-file" id="t_file" aria-live="polite">請先填寫投稿資訊</div>
         <p id="t_img" class="submit-hint"></p>
-        <p class="submit-hint">請先完成 Word 稿件並依建議檔名儲存。開啟信件後自行附上 Word 與原始圖片，再確認寄出。 / Attach your Word document and original images manually before sending.</p>
+        <div class="attach-notice" role="note">
+          <strong>📎 重要提醒：這不是檔案上傳系統</strong>
+          <p>投稿小幫手僅協助產生檔名與信件內容，不會上傳檔案或自動寄信。</p>
+          <ul><li><b>Word 稿件（.docx）必附</b></li><li>照片、插畫或漫畫原始圖檔須另附（文章如無圖片可免附；漫畫須附作品圖檔）。</li></ul>
+          <p>開啟信件後，請點選迴紋針加入附件，再確認寄出，才算完成投稿。</p>
+          <small lang="en">This tool prepares filenames and email only. Attach your completed Word document and original images separately (artwork is required for comics), then send the email yourself.</small>
+        </div>
         <button class="btn secondary" id="t_copy" type="button" disabled>複製檔名 / Copy filename</button>
         <div class="upload-consent">
-          <label><input type="checkbox" id="t_consent"><span>我已閱讀並同意投稿須知，確認作品符合投稿資格及當期徵稿規範，未使用 AI 人工智慧生成文章、圖像等。<br><small lang="en">I agree to the submission guidelines and confirm eligibility, compliance with the current submission guidelines, and that my work is not AI-generated.</small></span></label>
+          <label><input type="checkbox" id="t_consent"><span>我已閱讀並同意投稿須知，確認作品符合投稿資格及當期徵稿規範。<br><small lang="en">I agree to the submission guidelines and confirm my eligibility and compliance with the current requirements.</small></span></label>
           <button id="t_rules_link" class="upload-link" type="button">查看完整投稿須知 / Guidelines</button>
+        </div>
+        <div class="upload-consent">
+          <h4 style="margin:0 0 6px">AI 使用聲明 / AI Declaration</h4>
+          <p class="submit-hint">為尊重創作心血及維護審查公平，請如實確認以下聲明。確認後將自動附於投稿信件。</p>
+          <label><input type="checkbox" id="t_ai"><span>本人確認本作品未使用 AI 撰稿，亦未使用 AI 生成圖像或其他投稿內容。<br><small lang="en">I confirm that no AI-generated text, images, or other content was used in this submission.</small></span></label>
         </div>
         <p class="submit-hint" id="t_upload_status" role="status"></p>
         <div class="submit-actions">
@@ -684,10 +711,29 @@ body[data-mode="call"] .brand-btn.secondary:hover {
         <div id="t_review_panel" class="upload-review" hidden>
           <h3 tabindex="-1" id="t_review_heading">確認投稿內容 / Review</h3>
           <dl id="t_review_summary"></dl>
-          <p class="submit-hint">本頁僅產生信件，請自行加入附件並寄出。 / This page prepares your email; attach files and send it yourself.</p>
+          <div class="attach-notice">
+            <strong>📎 寄出前請務必加入附件</strong>
+            <p>進入 Gmail 後，點選迴紋針 📎，附上 <b>Word 稿件</b>及<b>原始圖檔（如有；漫畫必附）</b>。</p>
+            <label class="attach-check" for="t_attach_ack"><input id="t_attach_ack" type="checkbox"><span>我了解目前尚未附檔，將在郵件中自行加入所需附件後再寄出。<small lang="en">I understand that no files have been attached yet. I will attach the required files before sending.</small></span></label>
+          </div>
           <div class="upload-review-actions">
+            <a class="btn off" id="t_gmail" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">開啟 Gmail 撰寫信件 / Open Gmail</a>
+            <a class="btn secondary off" id="t_mail" aria-disabled="true" tabindex="-1">其他郵件軟體 / Other email apps</a>
+            
             <button class="btn secondary" id="t_back" type="button">返回修改 / Edit</button>
-            <a class="btn off" id="t_mail" aria-disabled="true" tabindex="-1">開啟信件投稿 / Compose email</a>
+          </div>
+          <p id="t_mail_open_status" class="mail-open-status" role="status"></p>
+          <div class="email-draft">
+            <h4>信件內容備用 / Email draft</h4>
+            <p class="submit-hint">若 Gmail 未自動帶入資料，可逐欄複製並貼到撰寫視窗，不必重新輸入。 / If Gmail does not prefill, copy each field.</p>
+            <label for="t_email_to">收件者 / To</label>
+            <div class="email-copy-row"><input id="t_email_to" readonly aria-label="收件者"><button type="button" class="btn secondary" id="t_copy_to">複製 / Copy</button></div>
+            <label for="t_email_subject">主旨 / Subject</label>
+            <div class="email-copy-row"><input id="t_email_subject" readonly aria-label="信件主旨"><button type="button" class="btn secondary" id="t_copy_subject">複製 / Copy</button></div>
+            <label for="t_email_text">內文 / Message</label>
+            <textarea id="t_email_text" readonly rows="9" aria-label="投稿信件內文 / Email message"></textarea>
+            <button class="btn secondary copy-body" id="t_copy_email" type="button">複製內文 / Copy message</button>
+            <p id="t_email_copy_status" class="submit-hint" role="status"></p>
           </div>
         </div>
         <p id="t_hint" class="submit-hint" role="status"></p>
@@ -818,6 +864,7 @@ body[data-mode="call"] .brand-btn.secondary:hover {
           <div class="guide54-separator"></div>
           <h3>Email Submission</h3>
           <p>If you cannot submit the online form, email your completed Word document and original image files (if any) during the submission period to <a href="mailto:ntut3100@ntut.edu.tw">ntut3100@ntut.edu.tw</a>.</p>
+          <p>Include this declaration in your email: <strong>I confirm that no AI-generated text, images, or other content was used in this submission.</strong></p>
           <p class="guide54-note">If the mailbox is full: <a href="mailto:yurong115@mail.ntut.edu.tw">yurong115@mail.ntut.edu.tw</a>. Please avoid duplicate submissions.</p>
         </div>
         <div class="guide54-card guide54-warning">
@@ -1020,8 +1067,8 @@ function eligibleCalls(){return ISSUES.filter(isCall).sort(function(a,b){return 
 function validCallDate(d){return typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+"T00:00:00Z"))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d}
 function canSubmit(i){var d=todayStr();return !!i&&validCallDate(i.s)&&validCallDate(i.e)&&i.s<=i.e&&i.s<=d&&d<=i.e&&!isRead(i)}
 function activeCalls(){return eligibleCalls().filter(canSubmit)}
-var lastUploadIssue="";
-function resetIssueAttachments(){$("t_consent").checked=false;}
+var lastUploadIssue="", preparedEmail="",preparedSubject="",preparedBody="",reviewedEmail="";
+function resetIssueAttachments(){$("t_consent").checked=false;$("t_ai").checked=false;}
 
 function prepIssue(i){if(!canSubmit(i))return;drawTools();$("t_issue").value=String(i.n);if($("t_issue").value!==String(i.n))return;fillThemes();updateTools();$("tools").scrollIntoView({behavior:"smooth",block:"start"});try{$("t_issue").focus({preventScroll:true})}catch(e){}}
 function callCard(i){
@@ -1073,12 +1120,14 @@ function updateTools(){
   $("t_language").textContent=submissionLanguageNotice(i);$("t_language").classList.toggle("intl-language",intl);
   $("t_file").textContent=ok?fn:"請先填寫投稿資訊 / Complete manuscript details";
   $("t_img").textContent=ok?"圖片另附 JPG，檔名例 / Image filename: "+[th,dp,nm,"圖1"].join("_")+".jpg":"";
-  $("t_copy").disabled=!ok;var mail=$("t_mail");mail.classList.toggle("off",!send);mail.setAttribute("aria-disabled",String(!send));mail.tabIndex=send?0:-1;
+  $("t_copy").disabled=!ok;
   if(send){var subject=intl?"[Taipei Tech Youth Issue "+i.n+" Submission] "+th+"_"+ti:"【北科青年第 "+i.n+" 期投稿】"+th+"_"+ti;
-    var body=intl?"Dear Editorial Team,\n\nI would like to submit an article or artwork to Taipei Tech Youth Issue "+i.n+".\n\nTheme: "+th+"\nTitle: "+ti+"\nAuthor: "+dp+" "+nm+"\nContact phone:\n\nPlease find my manuscript attached: "+fn+"\n\nThank you!":"您好，\n\n我想投稿《北科青年》第 "+i.n+" 期。\n\n主題："+th+"\n題目："+ti+"\n作者："+dp+" "+nm+"\n聯絡電話：\n\n稿件請見附件（已依投稿範本填寫的 Word 檔，檔名："+fn+"）。\n圖片若有，請另附 JPG 檔，並確認無版權問題。\n\n謝謝！";
+    var body=intl?"Dear Editorial Team,\n\nI would like to submit an article or artwork to Taipei Tech Youth Issue "+i.n+".\n\nTheme: "+th+"\nTitle: "+ti+"\nAuthor: "+dp+" "+nm+"\nContact phone:\n\nPlease find my manuscript attached: "+fn+"\n\nThank you!":"您好，\n\n我想投稿《北科青年》第 "+i.n+" 期。\n\n主題："+th+"\n題目："+ti+"\n作者："+dp+" "+nm+"\n聯絡電話：\n\n稿件請見附件（已依投稿範本填寫的 Word 檔，檔名："+fn+"）。\n圖片或漫畫作品請另附原始圖檔，並確認無版權問題。\n\n謝謝！";
     body=body.replace(intl?"Contact phone:":"聯絡電話：",(intl?"Contact phone: ":"聯絡電話：")+$("t_phone").value.trim()+"\nEmail: "+$("t_email").value.trim());
-    mail.href="mailto:ntut3100@ntut.edu.tw?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)
-  }else mail.removeAttribute("href");
+    body+="\n\n"+(intl?"AI declaration: I confirm that no AI-generated text, images, or other content was used in this submission.":"AI 使用聲明：未使用 AI 撰稿，亦未使用 AI 生成圖像或其他投稿內容。");
+    preparedSubject=subject;preparedBody=body;
+    preparedEmail="收件者 / To: ntut3100@ntut.edu.tw\n主旨 / Subject: "+subject+"\n\n"+body;
+  }else{preparedEmail="";preparedSubject="";preparedBody=""}
   $("t_hint").textContent=!i?"目前無可準備的期別。 / No available issue.":!active?"尚未開放徵稿，可先準備檔案，開放後再寄出。 / Prepare now and submit once the call opens.":!ok?"請填完投稿資訊，以產生檔名及信件。 / Complete all fields.":"請確認檔名、附件與聯絡資料，再自行寄出信件。 / Review before sending.";
   updateEmailAssistant();
 }
@@ -1091,12 +1140,18 @@ function submissionValidation(){
   if(!$("t_email").value.trim()||!$("t_email").validity.valid)return "請輸入有效的電子郵件 / Enter a valid email.";
   if(!$("t_phone").value.trim()||$("t_phone").value.replace(/[^0-9]/g,"").length<6)return "請輸入聯絡電話 / Enter a contact phone number.";
   if(!$("t_consent").checked)return "請先閱讀並同意投稿須知 / Accept the submission guidelines.";
+  if(!$("t_ai").checked)return "請先如實確認 AI 使用聲明 / Confirm the AI declaration.";
   return "";
 }
 function updateEmailAssistant(){
   var i=curTool(),active=canSubmit(i)&&!specialSubmissionForm(i);
-  ["t_dept","t_name","t_title","t_email","t_phone","t_consent","t_review"].forEach(function(id){$(id).disabled=!active});
-  $("t_review_panel").hidden=true;
+  ["t_dept","t_name","t_title","t_email","t_phone","t_consent","t_ai","t_review"].forEach(function(id){$(id).disabled=!active});
+  if(!preparedEmail||reviewedEmail!==preparedEmail||!active||submissionValidation()){
+    $("t_review_panel").hidden=true;reviewedEmail="";$("t_attach_ack").checked=false;
+    $("t_email_copy_status").textContent="";$("t_mail_open_status").textContent="";
+    ["t_email_to","t_email_subject","t_email_text"].forEach(function(id){$(id).value=""});
+  }
+  refreshMailLinks();
   $("t_upload_status").dataset.error="false";
   $("t_upload_status").textContent=active?"請填寫投稿資料以準備 Email。 / Complete your details to prepare an email.":"目前無開放徵稿期別，請於徵稿期間投稿。 / No open calls. Please return during the submission period.";
 }
@@ -1104,18 +1159,39 @@ function showUploadError(message){$("t_upload_status").dataset.error="true";$("t
 function reviewSubmission(){
   var error=submissionValidation();if(error){showUploadError(error);return false}
   var i=curTool(),summary=$("t_review_summary");summary.textContent="";
-  [["期別 / Issue",String(i.n)],["主題 / Theme",$("t_theme").value],["作者 / Author",$("t_dept").value+" "+$("t_name").value],["題目 / Title",$("t_title").value],["Email",$("t_email").value],["電話 / Phone",$("t_phone").value],["建議檔名",$("t_file").textContent]].forEach(function(row){summary.appendChild(el("dt",null,row[0]));summary.appendChild(el("dd",null,row[1]))});
-  $("t_upload_status").textContent="";$("t_review_panel").hidden=false;$("t_review_heading").focus();return true
+  [["期別 / Issue",String(i.n)],["主題 / Theme",$("t_theme").value],["作者 / Author",$("t_dept").value+" "+$("t_name").value],["題目 / Title",$("t_title").value],["Email",$("t_email").value],["電話 / Phone",$("t_phone").value],["建議檔名",$("t_file").textContent],["AI 使用聲明 / AI Declaration","未使用 AI 撰稿，亦未使用 AI 生成圖像或其他投稿內容。"]].forEach(function(row){summary.appendChild(el("dt",null,row[0]));summary.appendChild(el("dd",null,row[1]))});
+  if(!preparedEmail){updateTools();if(!preparedEmail){showUploadError("請重新確認投稿資料。");return false}}
+  reviewedEmail=preparedEmail;$("t_attach_ack").checked=false;
+  $("t_email_to").value="ntut3100@ntut.edu.tw";$("t_email_subject").value=preparedSubject;$("t_email_text").value=preparedBody;
+  $("t_email_copy_status").textContent="";$("t_mail_open_status").textContent="";
+  $("t_upload_status").textContent="";$("t_review_panel").hidden=false;refreshMailLinks();$("t_review_heading").focus();return true
+}
+function canOpenMail(){return !!(preparedEmail&&reviewedEmail===preparedEmail&&!$("t_review_panel").hidden&&$("t_attach_ack").checked&&!submissionValidation())}
+function refreshMailLinks(){
+  var enabled=canOpenMail(),to=encodeURIComponent("ntut3100@ntut.edu.tw"),su=encodeURIComponent(preparedSubject),body=encodeURIComponent(preparedBody);
+  var urls={t_mail:"mailto:ntut3100@ntut.edu.tw?subject="+su+"&body="+body,t_gmail:"https://mail.google.com/mail/u/0/?view=cm&fs=1&tf=1&to="+to+"&su="+su+"&body="+body};
+  ["t_mail","t_gmail"].forEach(function(id){var a=$(id);if(enabled)a.href=urls[id];else a.removeAttribute("href");a.classList.toggle("off",!enabled);a.setAttribute("aria-disabled",String(!enabled));a.tabIndex=enabled?0:-1});
 }
 function initSubmissionAssistant(){
   ["t_email","t_phone"].forEach(function(id){$(id).addEventListener("input",updateTools)});
-  $("t_consent").addEventListener("change",updateTools);
+  ["t_consent","t_ai"].forEach(function(id){$(id).addEventListener("change",updateTools)});
   $("t_rules_link").onclick=function(){displayGuidelines(!!specialSubmissionForm(curTool()),true)};
   $("rules54_back").onclick=function(){displayGuidelines(false,true)};
   $("t_rules54_link").onclick=function(){displayGuidelines(true,false);var target=$("rules54_manuscript");target.focus({preventScroll:true});target.scrollIntoView({behavior:"smooth",block:"start"})};
   $("t_review").onclick=reviewSubmission;
-  $("t_back").onclick=function(){$("t_review_panel").hidden=true;$("t_review").focus()};
-  $("t_mail").onclick=function(e){var error=submissionValidation();if(error||$("t_review_panel").hidden){e.preventDefault();if(error)showUploadError(error)}};
+  $("t_back").onclick=function(){reviewedEmail="";$("t_review_panel").hidden=true;$("t_attach_ack").checked=false;refreshMailLinks();$("t_review").focus()};
+  $("t_attach_ack").addEventListener("change",refreshMailLinks);
+  ["t_mail","t_gmail"].forEach(function(id){$(id).onclick=function(e){
+    if(!canOpenMail()){e.preventDefault();$("t_mail_open_status").textContent="請先確認附件提醒 / Confirm the attachment reminder.";return}
+    $("t_mail_open_status").textContent="請在郵件視窗中加入附件。若未帶入信件，請使用下方備用內容。 / Attach your files and use the draft below if needed.";
+    
+  }});
+  [["t_copy_to","t_email_to"],["t_copy_subject","t_email_subject"],["t_copy_email","t_email_text"]].forEach(function(pair){$(pair[0]).onclick=async function(){
+    if($("t_review_panel").hidden||!preparedEmail||reviewedEmail!==preparedEmail||submissionValidation())return;
+    var field=$(pair[1]);
+    try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(field.value);$("t_email_copy_status").textContent="已複製 / Copied"}catch(e){field.focus();field.select();$("t_email_copy_status").textContent="已選取，請按 Ctrl+C 或使用裝置的複製功能。 / Copy the selected text."}
+  }});
+
 }
 
 function initTools(){
