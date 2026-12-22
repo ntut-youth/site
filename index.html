@@ -612,6 +612,15 @@ body[data-mode="call"] .brand-btn.secondary:hover {
 .call-guidelines-link{display:block;margin-top:4px}
 #rules54_heading{scroll-margin-top:25px}
 @media(max-width:700px){.guide54-grid,.guide54-categories{grid-template-columns:minmax(0,1fr)}.guide54-card{padding:15px}.guide54-categories{gap:0}.guide54-facts div{column-gap:10px}}
+/* 搜尋：手機與桌機共用，保留原有期別與欄目篩選。 */
+.article-search-row{display:flex;align-items:stretch;gap:6px;min-width:0}
+.article-search-row #bq{flex:1 1 0;min-width:0;width:auto;margin:0;font-size:16px;min-height:44px}
+.article-search-submit{flex:none;padding:6px 14px;line-height:1.2;min-height:44px;white-space:nowrap}
+.article-search-clear{flex:none;min-width:44px;font-size:22px;line-height:1;padding:0 8px;min-height:44px}
+.article-search-clear[hidden]{display:none}
+#article-search-status{font-size:13px;margin:5px 0 12px;min-height:1.5em}
+#list{scroll-margin-top:16px}
+@media(max-width:360px){.article-search-submit{padding-inline:9px}.article-search-clear{min-width:38px}}
 </style>
 </head>
 <body>
@@ -784,7 +793,7 @@ body[data-mode="call"] .brand-btn.secondary:hover {
         <div class="rules-card">
           <h3>投稿辦法 <small lang="en">How to submit</small></h3>
           <ol class="rules-list">
-            <li>請使用上方「投稿小幫手」提供的 Word 範本填寫，可減少編輯小組彙整格式的時間。</li>
+            <li>請使用上方「投稿小幫手」提供的 Word 範本，依範本格式填寫，讓稿件準備更簡單。</li>
             <li>來稿請提供 Word 檔，檔名註明：<span class="rules-filename">主題_系級_姓名_題目</span>（文章務必自訂題目）。</li>
             <li>如圖片確認無版權問題，亦歡迎提供（請提供清晰、具足夠解析度之圖片）。</li>
             <li>請勿一稿兩投或多投，<strong>亦不得抄襲或使用AI人工智慧生成文章、圖像等。</strong></li>
@@ -887,16 +896,23 @@ body[data-mode="call"] .brand-btn.secondary:hover {
   <section data-m="read" id="articles">
     <div class="section-intro section-intro--read">
       <div><h2>探索校園故事<span class="section-en" lang="en">Explore Campus Stories</span></h2>
-        <p class="note">用期別、分類或關鍵字找文章；選定一期後，可以到表單投給最愛的一篇。</p></div>
+        <p class="note">用期別、分類或關鍵字找文章；選定期別後，歡迎為喜愛的作品投票，可複選多篇，每人每期僅限填答一次。</p></div>
       <div class="section-sticker"><img class="section-mascot" src="mascot-books.webp" width="788" height="795" alt="" loading="lazy" decoding="async"></div>
     </div>
     <div class="note" style="margin:0 0 2px">期別<span class="label-en" lang="en">Issue</span></div><div class="chips" id="tabs"></div>
     <div id="article-filters">
     <div class="note" style="margin:0 0 2px">分類<span class="label-en" lang="en">Category</span></div><div class="chips" id="bchips"></div>
-    <input id="bq" placeholder="搜尋標題或作者 / Search title or author" aria-label="搜尋標題或作者 / Search title or author">
+    <form id="article-search" role="search">
+      <div class="article-search-row">
+        <input id="bq" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜尋篇名或作者 / Search" aria-label="搜尋篇名或作者 / Search title or author" aria-controls="list" aria-describedby="article-search-status">
+        <button type="submit" class="btn article-search-submit">搜尋<span class="ui-en" lang="en">Search</span></button>
+        <button id="article-search-clear" type="button" class="mini article-search-clear" aria-label="清除搜尋 / Clear search" title="清除搜尋 / Clear search" hidden>×</button>
+      </div>
+      <p id="article-search-status" class="note" role="status" aria-live="polite"></p>
+    </form>
     </div>
     <div id="info"></div>
-    <div class="list" id="list"></div>
+    <div class="list" id="list" tabindex="-1" aria-label="文章列表 / Article results"></div>
     <div class="row" style="justify-content:center;margin:14px 0"><button class="btn" id="more" hidden>顯示更多<span class="ui-en" lang="en">Show More</span></button></div>
   </section>
   <section data-m="read" id="rank">
@@ -1038,7 +1054,7 @@ window.addEventListener("hashchange",function(){bcat="";bq="";$("bq").value="";s
 function show(src){var lb=$("lb");lb.firstChild.src=src;lb.style.display="flex"}
 $("lb").onclick=function(){this.style.display="none"};
 function go(m){mode=m;draw();try{history.replaceState(null,"",m==="call"?"#call":manualIssue?(cur?"#issue-"+cur:"#read"):location.pathname+location.search)}catch(e){}}
-function setIssue(n){columnOpen=Object.create(null);cur=n;manualIssue=true;sharedArticle=null;sharedScrolled=false;bcat="";bq="";$("bq").value="";shown=20;draw();try{history.replaceState(null,"",n?"#issue-"+n:"#read")}catch(e){}}
+function setIssue(n){columnOpen=Object.create(null);cur=n;manualIssue=true;sharedArticle=null;sharedScrolled=false;bcat="";shown=20;draw();try{history.replaceState(null,"",n?"#issue-"+n:"#read")}catch(e){}}
 function draw(){document.body.dataset.mode=mode;drawNav();if(mode==="call"){drawWall();drawTools()}else{drawFilters();drawInfo();drawList();drawTop();drawVoice()}}
 // The issue selector controls articles, results and feedback together. In All Issues,
  // each section shows the latest published issue for which actual data exists.
@@ -1322,11 +1338,15 @@ function renderArticle(a,box){var d=el("div","art"+(isInternational(find(a.issue
     box.appendChild(d);if(articleMatches(a)){d.classList.add("shared-target");if(!sharedScrolled){sharedScrolled=true;requestAnimationFrame(function(){d.scrollIntoView({block:"center"})})}}
 }
 
+function searchText(value){return String(value||"").normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim()}
 function drawList(){
-  var box=$("list");box.textContent="";var q=bq.toLowerCase();if(sheetState.articles==="error")box.appendChild(el("p","data-note","文章資料暫時無法同步，以下顯示內建歷期備份。 / Archived backup."));
+  var box=$("list");box.textContent="";var q=searchText(bq),terms=q?q.split(" "):[];if(sheetState.articles==="error")box.appendChild(el("p","data-note","文章資料暫時無法同步，以下顯示內建歷期備份。 / Archived backup."));
   var base=ART.filter(function(a){return publishedArticle(a)&&(!cur||a.issue===cur)}).sort(function(a,b){return b.issue-a.issue||a.ts-b.ts});
-  function matches(a){return (!bcat||tagsOf(a).indexOf(bcat)>=0)&&(!q||(a.title+a.author+(a.sum||"")).toLowerCase().indexOf(q)>=0)}
+  function matches(a){var haystack=searchText([a.title,a.author,a.sum].join(" "));return (!bcat||tagsOf(a).indexOf(bcat)>=0)&&terms.every(function(term){return haystack.indexOf(term)>=0})}
   var l=base.filter(matches),issue=find(cur);
+  var scope=(cur?"第 "+cur+" 期 / Issue "+cur:"全部期別 / All issues")+(bcat?" · "+bcat:"");
+  $("article-search-clear").hidden=!$("bq").value;
+  $("article-search-status").textContent=q?(scope+"｜"+l.length+" 篇符合 / "+l.length+" matches"+(sheetState.articles==="loading"?"（資料同步中 / Syncing…）":"")):("搜尋範圍 / Scope: "+scope);
   if(sharedArticle){var pos=l.findIndex(articleMatches);if(pos>0)l.unshift(l.splice(pos,1)[0]);}
   $("more").hidden=true;
   if(cur&&isPreview(issue))return;
@@ -1335,6 +1355,7 @@ function drawList(){
     var groups=columnGroups(issue,base),filtering=Boolean(q||bcat);
     groups.forEach(function(g,index){
       var relevant=g.articles.filter(matches),shared=relevant.some(articleMatches);
+      if(q&&!relevant.length)return;
       if(shared){var pos=relevant.findIndex(articleMatches);if(pos>0)relevant.unshift(relevant.splice(pos,1)[0])}
       var key=JSON.stringify([cur,g.name,bcat,q]),expanded=relevant.length>0&&(Object.prototype.hasOwnProperty.call(columnOpen,key)?columnOpen[key]:filtering||shared);
       var wrap=el("div","article-column"+(isInternational(issue)?" article-column--international":""));
@@ -1355,7 +1376,19 @@ function drawList(){
   }
   if(sharedArticle&&!l.some(articleMatches)&&sheetState.articles==="ok")box.prepend(el("p","data-note","找不到此分享文章，請使用搜尋尋找最新資料。 / Shared article not found."));
 }
-$("bq").oninput=function(){bq=this.value.trim();shown=20;drawList()};
+function runArticleSearch(scroll){
+  bq=$("bq").value.trim();shown=20;columnOpen=Object.create(null);
+  drawList();
+  if(scroll&&bq){
+    $("bq").blur();
+    requestAnimationFrame(function(){$("list").focus({preventScroll:true});$("list").scrollIntoView({block:"start",behavior:"auto"})});
+  }
+}
+$("bq").addEventListener("input",function(e){if(!e.isComposing)runArticleSearch(false)});
+$("bq").addEventListener("compositionend",function(){runArticleSearch(false)});
+$("bq").addEventListener("search",function(){if(this.value.trim()!==bq)runArticleSearch(false)});
+$("article-search").addEventListener("submit",function(e){e.preventDefault();runArticleSearch(true)});
+$("article-search-clear").addEventListener("click",function(){$("bq").value="";runArticleSearch(false);$("bq").focus()});
 $("more").onclick=function(){shown+=20;drawList()};
 $("vmore").onclick=function(){vshown+=6;drawVoice()};
 $("brand-read").onclick=function(){go("read")};
